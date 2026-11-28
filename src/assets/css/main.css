@@ -259,13 +259,13 @@ mark.todo {
   position: absolute; inset: 0; z-index: -2;
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-inline: 10px;
 }
-.film__col { display: flex; flex-direction: column; animation: film-defile 45s linear infinite; will-change: transform; }
-.film__col--2 { animation-direction: reverse; animation-duration: 52s; }
-.film__col--3 { display: none; animation-duration: 58s; }
-/* Écart sous chaque photo (et non gap) : un tiers de la colonne = une série exacte, boucle sans saut */
+.film__col { display: flex; flex-direction: column; animation: film-defile 60s linear infinite; will-change: transform; }
+.film__col--2 { animation-direction: reverse; animation-duration: 69s; }
+.film__col--3 { display: none; animation-duration: 77s; }
+/* Écart sous chaque photo (et non gap) : la moitié de la colonne = une série exacte, boucle sans saut */
 .film__item { flex: none; margin-bottom: 10px; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 14px; background: var(--color-body); }
 .film__item picture, .film__item img { display: block; width: 100%; height: 100%; object-fit: cover; }
-@keyframes film-defile { from { transform: translateY(0); } to { transform: translateY(calc(-100% / 3)); } }
+@keyframes film-defile { from { transform: translateY(0); } to { transform: translateY(-50%); } }
 @media (prefers-reduced-motion: reduce) { .film__col { animation: none; } }
 
 .hero__content { display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
@@ -305,9 +305,9 @@ mark.todo {
   /* Colonne centrale, derrière le texte : assombrie et floutée (à partir de 3 colonnes) */
   .film__col--2 { filter: brightness(0.5) blur(2px); }
   .film__item { margin-bottom: 14px; border-radius: 18px; }
-  .film__col { animation-duration: 70s; }
-  .film__col--2 { animation-duration: 80s; }
-  .film__col--3 { animation-duration: 90s; }
+  .film__col { animation-duration: 93s; }
+  .film__col--2 { animation-duration: 107s; }
+  .film__col--3 { animation-duration: 120s; }
 }
 @media (min-width: 1024px) {
   .hero__stage { min-height: min(720px, calc(100vh - 71px)); padding-block: 88px; }

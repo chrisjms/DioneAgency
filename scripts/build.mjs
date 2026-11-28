@@ -88,11 +88,12 @@ const has = (f) => existsSync(path.join(IMG_DIR, f));
 const PLACEHOLDER_GIF = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 
 const FILM_SIZES = [400, 720];
-const FILM_FILES = Array.from({ length: 9 }, (_, i) => i + 1).flatMap((n) =>
+const FILM_COUNT = 12;
+const FILM_FILES = Array.from({ length: FILM_COUNT }, (_, i) => i + 1).flatMap((n) =>
   FILM_SIZES.flatMap((w) => [`film/film-${n}-${w}.avif`, `film/film-${n}-${w}.webp`]));
 
-// Fond du hero : 3 colonnes de 3 photos (1-4-7, 2-5-8, 3-6-9). Chaque série est répétée
-// 3 fois pour que la boucle (translation d'un tiers) soit continue. Les photos 1 à 3 sont
+// Fond du hero : 3 colonnes de 4 photos (1-4-7-10, 2-5-8-11, 3-6-9-12). Chaque série est répétée
+// 2 fois pour que la boucle (translation de la moitié) soit continue. Les photos 1 à 3 sont
 // chargées tout de suite, les autres en différé. La 3e colonne, masquée sur mobile,
 // pointe vers un GIF vide en dessous de 768 px : rien n'est téléchargé.
 function filmHtml() {
@@ -102,8 +103,8 @@ ${col === 3 ? `<source media="(max-width: 767.98px)" srcset="${PLACEHOLDER_GIF}"
 <img src="/images/film/film-${n}-400.webp" srcset="${srcset(n, 'webp')}" sizes="(min-width: 768px) 34vw, 50vw" width="400" height="500" alt=""${n <= 3 && rep === 0 ? '' : ' loading="lazy"'} decoding="async">
 </picture></div>`;
   const cols = [1, 2, 3].map((c) => {
-    const set = (rep) => [c, c + 3, c + 6].map((n) => photo(n, c, rep)).join('\n');
-    return `<div class="film__col film__col--${c}">\n${[0, 1, 2].map(set).join('\n')}\n</div>`;
+    const set = (rep) => [c, c + 3, c + 6, c + 9].map((n) => photo(n, c, rep)).join('\n');
+    return `<div class="film__col film__col--${c}">\n${[0, 1].map(set).join('\n')}\n</div>`;
   });
   return `<div class="film" aria-hidden="true">\n${cols.join('\n')}\n</div>`;
 }
