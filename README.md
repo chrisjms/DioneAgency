@@ -22,7 +22,6 @@ Sans `FORM_ENDPOINT`, le formulaire tourne en **mode démonstration** : il valid
    | Fichier | Dimensions | Poids max |
    |---|---|---|
    | `christopher.avif` + `.webp` | 880 × 1080 | 80 Ko |
-   | `christopher-avatar.webp` | 120 × 120 | 8 Ko |
 
    Conversion possible avec `cwebp -q 78` et `avifenc -q 60`. Le fond du hero utilise les 12 photos de `src/images/film/` (`film-1` à `film-12`, en 400 × 500 et 720 × 900, .avif et .webp) : 3 colonnes de 4 (1-4-7-10, 2-5-8-11, 3-6-9-12), décoratives (`alt` vide). Photos 1 à 7 et 9 générées par IA ; 8, 10, 11 et 12 viennent d'Unsplash : Valentin (`dVUSUGotack`), Benjamin Wedemeyer (`6LKqQQ_4Z78`), Vladimir Yelizarov (`9Y7dd2_5C7g`), Jeremy Bishop (`vS3m3yf_mjw`).
    Photos des cartes « Ce que nous faisons » (`src/images/cartes/`, 640 × 280, WebP) : Unsplash, licence gratuite, usage commercial autorisé, sans attribution obligatoire. Messages : Chidera Faustina Okeke (`SrgMu4Fvk7E`). Stratégie : Georgia de Lotz (`ineUmy58A8w`). Suivi : Debby Hudson (`L29ymwjVvE4`). Démarches : Kelly Sikkema (`0oZpRxG5Hkk`). Photo de la section Candidature (`src/images/candidature/`, 960 × 600) : Gabrielle Henderson (`UNK3sUhp0s8`). Les identifiants se retrouvent sur `unsplash.com/photos/<identifiant>`.

@@ -123,11 +123,6 @@ const IMAGES = {
 </picture>`,
     placeholder: { label: 'Portrait de Christopher', todo: '[À COMPLÉTER : portrait christopher.avif et christopher.webp]', icon: 'personne' },
   },
-  avatar: {
-    needs: ['christopher-avatar.webp'],
-    html: () => `<img class="founder__avatar" src="/images/christopher-avatar.webp" width="120" height="120" alt="" loading="lazy" decoding="async">`,
-    placeholder: null, // rond sable « Photo »
-  },
   ambiance: {
     needs: ['candidature/candidature.webp'],
     // Photo Unsplash (Gabrielle Henderson). Sur mobile (encart masqué), l'<img> pointe vers un GIF vide : rien n'est téléchargé.
@@ -157,7 +152,6 @@ function image(key) {
   if (def.needs.every(has)) return def.html();
   todoReport.push(`src/images · ${def.needs.filter((f) => !has(f)).join(', ')} manquant(s) (${key})`);
   if (def.placeholder === false) return '';
-  if (!def.placeholder) return '<span class="founder__avatar founder__avatar--ph" aria-hidden="true">Photo</span>';
   const p = def.placeholder;
   return `<div class="ph">${icon(p.icon, 'ph__icon')}<p class="ph__label">${esc(p.label)}</p></div>`;
 }
