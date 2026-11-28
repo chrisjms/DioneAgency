@@ -335,10 +335,10 @@
   var apply = document.getElementById('candidature');
   var footer = document.querySelector('.site-footer');
   if (sticky && heroCta && apply && 'IntersectionObserver' in window) {
-    var state = { heroPassed: false, apply: false, footer: false, cta: false, keyboard: false };
+    var state = { heroPassed: false, apply: false, footer: false, keyboard: false };
     var update = function () {
       var cookieOpen = document.documentElement.classList.contains('cookie-open');
-      var show = state.heroPassed && !state.apply && !state.footer && !state.cta && !state.keyboard && !cookieOpen;
+      var show = state.heroPassed && !state.apply && !state.footer && !state.keyboard && !cookieOpen;
       sticky.classList.toggle('is-visible', show);
     };
     new IntersectionObserver(function (entries) {
@@ -354,14 +354,6 @@
       });
       update();
     }).observe(apply);
-    // Appel final : il a déjà son bouton Postuler, la barre se cache.
-    var ctaFinal = document.querySelector('.cta-final');
-    if (ctaFinal) {
-      new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) { state.cta = en.isIntersecting; });
-        update();
-      }).observe(ctaFinal);
-    }
     if (footer) {
       new IntersectionObserver(function (entries) {
         entries.forEach(function (en) { state.footer = en.isIntersecting; });

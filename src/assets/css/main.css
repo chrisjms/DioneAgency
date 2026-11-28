@@ -563,16 +563,6 @@ select.input {
 .footer-small { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; font-size: 14px; }
 .footer-small a, .footer-small .linklike { display: inline-flex; align-items: center; min-height: 44px; }
 
-/* Appel final, avant le pied de page --------------------------------------------------------- */
-.cta-final { position: relative; isolation: isolate; overflow: hidden; padding-block: 96px; background: var(--color-ink); text-align: center; }
-.cta-final__bg { position: absolute; inset: 0; z-index: -2; }
-.cta-final__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
-.cta-final::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(43, 27, 33, 0.6); }
-.cta-final__content { display: flex; flex-direction: column; align-items: center; gap: 24px; }
-.cta-final .h2 { color: var(--color-white); text-shadow: 0 1px 14px rgba(0, 0, 0, 0.4); }
-.cta-final .btn { padding: 0 40px; }
-@media (min-width: 1024px) { .cta-final { padding-block: 128px; } .cta-final__content { gap: 32px; } }
-
 /* Bouton collant mobile --------------------------------------------------------------------- */
 .sticky {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
