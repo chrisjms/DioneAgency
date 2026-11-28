@@ -310,6 +310,17 @@ mark.todo {
 @media (min-width: 1024px) { .cards { gap: 20px; } .card { padding: 32px; } }
 .card__photo { height: 140px; margin-bottom: 4px; overflow: hidden; border-radius: 14px; background: var(--color-sand); }
 .card__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+/* Mobile : carrousel horizontal, la carte suivante dépasse pour inviter à faire défiler */
+@media (max-width: 767.98px) {
+  .cards {
+    flex-wrap: nowrap; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--page-margin);
+    margin-inline: calc(-1 * var(--page-margin)); padding-inline: var(--page-margin); padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+  .cards::-webkit-scrollbar { display: none; }
+  .cards > * { flex: 0 0 82%; scroll-snap-align: start; }
+}
 
 /* Survol : cartes et étapes se soulèvent légèrement, les photos zooment */
 .card, .step { transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s var(--ease); }
