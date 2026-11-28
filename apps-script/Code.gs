@@ -1,0 +1,163 @@
+/**
+ * Dione Agency · réception des candidatures dans Google Sheets.
+ *
+ * Installation (une seule fois) :
+ *  1. Crée un Google Sheet vide, puis Extensions > Apps Script. Remplace le contenu par ce fichier.
+ *  2. Exécute la fonction « installer » (menu Exécuter) et accepte les autorisations.
+ *     Elle crée l'onglet « Candidatures », les en-têtes et la purge automatique hebdomadaire.
+ *  3. Déployer > Nouveau déploiement > Application Web.
+ *     Exécuter en tant que : moi. Qui a accès : Tout le monde.
+ *  4. Copie l'URL qui se termine par /exec dans la variable Netlify FORM_ENDPOINT.
+ *  Après toute modification de ce fichier : Déployer > Gérer les déploiements > Modifier > Nouvelle version.
+ */
+
+var ONGLET = 'Candidatures';
+var COLONNES = [
+  'soumis_le', 'prenom', 'canal', 'instagram', 'whatsapp', 'majeure', 'pays', 'ville', 'age',
+  'situation', 'interets', 'disponibilites', 'message', 'consentement_rgpd', 'version_consentement',
+  'utm_source', 'utm_medium', 'utm_campaign', 'utm_content'
+];
+// Colonne ajoutée à la main par Christopher : cocher « retenue » exclut la ligne de la purge.
+var COLONNE_RETENUE = 'retenue';
+
+var CONSERVATION_JOURS = 183;  // 6 mois pour les candidatures non retenues
+var LIMITE_PAR_HEURE = 30;     // au-delà, les envois sont refusés jusqu'à l'heure suivante
+
+var PAYS = ['France', 'Belgique', 'Suisse', 'Canada', 'Luxembourg', 'Maroc', 'Algérie', 'Tunisie', 'Autre'];
+var SITUATIONS = ['debutante', 'creatrice', 'plateforme'];
+var INTERETS = ['messages', 'strategie', 'demarrage', 'autre'];
+var DISPONIBILITES = ['matin', 'apres_midi', 'soir'];
+var LONGUEUR_MAX = {
+  prenom: 40, instagram: 30, whatsapp: 16, pays: 20, ville: 60, age: 2, situation: 20,
+  interets: 60, disponibilites: 40, message: 1000, version_consentement: 20,
+  utm_source: 100, utm_medium: 100, utm_campaign: 100, utm_content: 100
+};
+
+function doPost(e) {
+  try {
+    var p = (e && e.parameter) || {};
+
+    // Piège à robots : on répond « ok » sans rien enregistrer.
+    if (p.site_web) return repondre({ ok: true });
+
+    var d = nettoyer(p);
+    var erreur = valider(d);
+    if (erreur) return repondre({ ok: false, erreur: erreur });
+
+    var verrou = LockService.getScriptLock();
+    verrou.waitLock(10000);
+    try {
+      if (!quotaDisponible()) return repondre({ ok: false, erreur: 'limite' });
+      var feuille = feuilleCandidatures();
+      var ligne = COLONNES.map(function (k) {
+        if (k === 'soumis_le') return new Date(); // heure du serveur, preuve du consentement
+        return neutraliser(d[k]);
+      });
+      ligne.push(false); // retenue
+      feuille.appendRow(ligne);
+    } finally {
+      verrou.releaseLock();
+    }
+    return repondre({ ok: true });
+  } catch (err) {
+    console.error(err);
+    return repondre({ ok: false, erreur: 'serveur' });
+  }
+}
+
+function nettoyer(p) {
+  var d = {};
+  COLONNES.forEach(function (k) {
+    var v = p[k] == null ? '' : String(p[k]).trim();
+    if (LONGUEUR_MAX[k]) v = v.slice(0, LONGUEUR_MAX[k]);
+    d[k] = v;
+  });
+  d.instagram = d.instagram.replace(/^@/, '');
+  return d;
+}
+
+function valider(d) {
+  if (d.prenom.length < 2) return 'prenom';
+  if (d.canal === 'instagram') {
+    if (!/^[A-Za-z0-9._]{1,30}$/.test(d.instagram)) return 'instagram';
+    d.whatsapp = '';
+  } else if (d.canal === 'whatsapp') {
+    if (!/^\+[1-9][0-9]{7,14}$/.test(d.whatsapp)) return 'whatsapp';
+    d.instagram = '';
+  } else {
+    return 'canal';
+  }
+  if (d.majeure !== 'true') return 'majeure';
+  if (PAYS.indexOf(d.pays) < 0) return 'pays';
+  if (!/^[0-9]{1,2}$/.test(d.age) || parseInt(d.age, 10) < 18) return 'age';
+  if (SITUATIONS.indexOf(d.situation) < 0) return 'situation';
+  if (!listeValide(d.interets, INTERETS, true)) return 'interets';
+  if (!listeValide(d.disponibilites, DISPONIBILITES, false)) return 'disponibilites';
+  if (d.consentement_rgpd !== 'true') return 'consentement_rgpd';
+  return null;
+}
+
+function listeValide(valeur, autorises, videAccepte) {
+  if (!valeur) return videAccepte;
+  return valeur.split(',').every(function (v) { return autorises.indexOf(v) >= 0; });
+}
+
+// Une valeur qui commence par = + - @ serait interprétée comme une formule par Sheets.
+function neutraliser(v) {
+  v = v == null ? '' : String(v);
+  return /^[=+\-@]/.test(v) ? "'" + v : v;
+}
+
+function quotaDisponible() {
+  var cache = CacheService.getScriptCache();
+  var cle = 'envois-' + Utilities.formatDate(new Date(), 'Etc/UTC', 'yyyyMMddHH');
+  var n = parseInt(cache.get(cle) || '0', 10);
+  if (n >= LIMITE_PAR_HEURE) return false;
+  cache.put(cle, String(n + 1), 3600);
+  return true;
+}
+
+function repondre(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function feuilleCandidatures() {
+  var classeur = SpreadsheetApp.getActiveSpreadsheet();
+  var feuille = classeur.getSheetByName(ONGLET);
+  if (!feuille) {
+    feuille = classeur.insertSheet(ONGLET);
+    feuille.appendRow(COLONNES.concat([COLONNE_RETENUE]));
+    feuille.setFrozenRows(1);
+    feuille.getRange(1, 1, 1, COLONNES.length + 1).setFontWeight('bold');
+    feuille.getRange(2, COLONNES.length + 1, feuille.getMaxRows() - 1, 1).insertCheckboxes();
+  }
+  return feuille;
+}
+
+/** Supprime les candidatures non retenues de plus de 6 mois. Lancée chaque semaine par « installer ». */
+function purgerAnciennes() {
+  var feuille = feuilleCandidatures();
+  var valeurs = feuille.getDataRange().getValues();
+  var limite = Date.now() - CONSERVATION_JOURS * 24 * 60 * 60 * 1000;
+  var iRetenue = COLONNES.length;
+  var supprimees = 0;
+  for (var i = valeurs.length - 1; i >= 1; i--) {
+    var date = valeurs[i][0];
+    var retenue = valeurs[i][iRetenue] === true;
+    if (date instanceof Date && date.getTime() < limite && !retenue) {
+      feuille.deleteRow(i + 1);
+      supprimees++;
+    }
+  }
+  console.log(supprimees + ' candidature(s) supprimée(s).');
+}
+
+/** À exécuter une fois à la main. */
+function installer() {
+  feuilleCandidatures();
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === 'purgerAnciennes') ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('purgerAnciennes').timeBased().everyWeeks(1).onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(4).create();
+  console.log('Installation terminée.');
+}

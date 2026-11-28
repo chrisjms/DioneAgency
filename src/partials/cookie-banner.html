@@ -1,0 +1,17 @@
+<div class="cookie" id="cookie-banner" role="dialog" aria-labelledby="cookie-title" hidden>
+<div class="cookie__head">{{icon:cookie}}<h2 class="cookie__title" id="cookie-title" tabindex="-1">Cookies</h2></div>
+<p class="cookie__text">Avec ton accord, nous utilisons un cookie publicitaire (pixel Meta) pour mesurer l'efficacité de nos publicités. Rien n'est déposé sans ton accord, et tu peux changer d'avis à tout moment depuis « Gérer mes cookies ».</p>
+<div class="cookie__actions">
+<button type="button" class="btn btn--secondary" data-consent="refuse">Tout refuser</button>
+<button type="button" class="btn btn--secondary" data-consent="accepte">Tout accepter</button>
+</div>
+<button type="button" class="btn-link cookie__more" aria-expanded="false" aria-controls="cookie-panel" data-cookie-more>Personnaliser mes choix</button>
+<div class="cookie__panel" id="cookie-panel" hidden>
+<div class="switch-row">
+<label class="switch-row__label" for="consent-meta">Mesure publicitaire (Meta)</label>
+<input class="switch" type="checkbox" role="switch" id="consent-meta" aria-describedby="consent-meta-desc">
+</div>
+<p class="switch-row__desc" id="consent-meta-desc">Permet de savoir si nos publicités amènent des candidatures. Désactivé par défaut.</p>
+<button type="button" class="btn btn--secondary btn--block" data-consent-save>Enregistrer mes choix</button>
+</div>
+</div>

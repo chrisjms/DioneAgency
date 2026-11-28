@@ -1,0 +1,41 @@
+<!--page {
+  "route": "/merci",
+  "title": "Candidature reçue · Dione Agency",
+  "description": "Ta candidature a bien été reçue.",
+  "robots": "noindex",
+  "scripts": ["merci"]
+}-->
+{{> head}}
+<body data-page="merci">
+{{> header-simple}}
+<main id="contenu" class="merci">
+<div class="wrap merci__inner">
+<span class="merci__check" aria-hidden="true">{{icon:check}}</span>
+<h1 class="h1 merci__title">Merci<span data-prenom></span>, j'ai bien reçu ta candidature.</h1>
+<p class="lead merci__lead">Je te réponds sous {{delai_reponse}}<span data-canal-suffix></span>.</p>
+
+<section class="next" aria-labelledby="next-titre">
+<h2 class="h3" id="next-titre">Et maintenant ?</h2>
+<ol>
+<li><span class="next__num" aria-hidden="true">1</span><p>Je lis ta candidature moi-même.</p></li>
+<li><span class="next__num" aria-hidden="true">2</span>
+<p data-canal-variant="instagram" hidden>Je t'écris sur Instagram depuis le compte {{#instagram_officiel}}{{instagram_officiel}}{{/instagram_officiel}}{{^instagram_officiel}}officiel de Dione Agency{{/instagram_officiel}}. Aucun autre compte ne te contactera en notre nom.</p>
+<p data-canal-variant="whatsapp" hidden>Je t'écris sur WhatsApp depuis le numéro {{#whatsapp_officiel}}{{whatsapp_officiel}}{{/whatsapp_officiel}}{{^whatsapp_officiel}}officiel de Dione Agency{{/whatsapp_officiel}}. Aucun autre numéro ne te contactera en notre nom.</p>
+<p data-canal-variant="aucun">Je t'écris depuis le compte Instagram {{#instagram_officiel}}{{instagram_officiel}}{{/instagram_officiel}}{{^instagram_officiel}}officiel{{/instagram_officiel}} ou le numéro WhatsApp {{#whatsapp_officiel}}{{whatsapp_officiel}}{{/whatsapp_officiel}}{{^whatsapp_officiel}}officiel{{/whatsapp_officiel}} de Dione Agency. Aucun autre compte ne te contactera en notre nom.</p>
+</li>
+<li><span class="next__num" aria-hidden="true">3</span><p>Nous convenons ensemble d'un créneau pour une visio de présentation.</p></li>
+</ol>
+</section>
+
+<p class="merci__note">Avant notre visio, je ne te demanderai ni paiement, ni photo, ni pièce d'identité par message.</p>
+
+<div class="merci__links">
+<a href="mailto:{{email}}">{{icon:mail}}Une question ? Écris-moi</a>
+<a href="/">Retour à l'accueil</a>
+</div>
+</div>
+</main>
+{{> footer-small}}
+{{> cookie-banner}}
+</body>
+</html>

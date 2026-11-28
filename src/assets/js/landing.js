@@ -1,0 +1,388 @@
+/* Dione Agency · formulaire en 2 étapes, bouton collant mobile, fenêtre « Politique de confidentialité ».
+ * Règles : contenu/formulaire.md du dossier de handoff.
+ */
+(function () {
+  'use strict';
+
+  var MSG = {
+    prenom: 'Indique ton prénom ou un pseudo (2 caractères minimum).',
+    instagramVide: 'Indique ton @ Instagram pour que je puisse te répondre.',
+    instagramFormat: 'Ton identifiant Instagram ne semble pas complet. Exemple\u00A0: @tonpseudo',
+    whatsappVide: 'Indique ton numéro WhatsApp pour que je puisse te répondre.',
+    whatsappFormat: 'Vérifie ton numéro, avec l\'indicatif du pays. Exemple\u00A0: +33\u00A06\u00A012\u00A034\u00A056\u00A078',
+    majeure: 'Coche cette case pour confirmer que tu as 18 ans ou plus. Les candidatures sont réservées aux personnes majeures.',
+    pays: 'Choisis ton pays dans la liste.',
+    ageVide: 'Indique ton âge.',
+    ageNombre: 'Indique ton âge en chiffres, par exemple 24.',
+    ageMineur: 'Dione Agency s\'adresse uniquement aux personnes majeures. Nous ne pouvons pas donner suite à ta candidature.',
+    situation: 'Choisis la situation qui te correspond le mieux.',
+    disponibilites: 'Choisis au moins un créneau pour notre appel.',
+    message: 'Ton message est un peu long\u00A0: 1000\u00A0caractères maximum.',
+    consentement: 'Ton accord est nécessaire pour que je puisse te recontacter.'
+  };
+  var ALERT_ICON = '<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>';
+  var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+  var TIMEOUT_MS = 15000;
+
+  function ssGet(k) { try { return window.sessionStorage.getItem(k); } catch (e) { return null; } }
+  function ssSet(k, v) { try { window.sessionStorage.setItem(k, v); } catch (e) { /* ignoré */ } }
+
+  // UTM : repris de l'URL d'arrivée, gardés pour la session (jamais fbclid).
+  (function captureUtm() {
+    var params = new URLSearchParams(window.location.search);
+    var found = {};
+    var any = false;
+    UTM_KEYS.forEach(function (k) {
+      var v = params.get(k);
+      if (v) { found[k] = v.slice(0, 100); any = true; }
+    });
+    if (any) ssSet('dione_utm', JSON.stringify(found));
+  })();
+  function readUtm() {
+    try { return JSON.parse(ssGet('dione_utm') || '{}') || {}; } catch (e) { return {}; }
+  }
+
+  // Validation -----------------------------------------------------------------------
+  function normalizeWhatsapp(raw) {
+    var t = String(raw || '').trim();
+    if (!t) return { empty: true };
+    if (!/^\+?[0-9\s.\-()]+$/.test(t)) return { ok: false };
+    var d = t.replace(/\D/g, '');
+    if (t.charAt(0) !== '+') {
+      if (d.indexOf('00') === 0) d = d.slice(2);       // 0033… → +33…
+      else if (d.charAt(0) === '0') return { ok: false }; // 06… : numéro national sans indicatif
+    }
+    if (d.charAt(0) === '0' || d.length < 8 || d.length > 15) return { ok: false };
+    return { ok: true, value: '+' + d };
+  }
+
+  var form = document.getElementById('candidature-form');
+  if (form) initForm(form);
+
+  function initForm(form) {
+    var el = form.elements;
+    var card = form.closest('.form-card') || form;
+    var fs1 = document.getElementById('etape-1');
+    var fs2 = document.getElementById('etape-2');
+    var title = document.getElementById('form-step-title');
+    var stepLabel = form.querySelector('[data-step-label]');
+    var stepName = form.querySelector('[data-step-name]');
+    var stepSeg = form.querySelector('[data-step-seg]');
+    var champInsta = document.getElementById('champ-instagram');
+    var champWa = document.getElementById('champ-whatsapp');
+    var alertBox = document.getElementById('form-alert');
+    var submitBtn = form.querySelector('[data-submit]');
+    var submitLabel = form.querySelector('[data-submit-label]');
+    var endpoint = form.getAttribute('data-endpoint') || '';
+    var step = 1;
+    var busy = false;
+
+    function controls(name) {
+      var c = el[name];
+      if (!c) return [];
+      return c.tagName ? [c] : Array.prototype.slice.call(c);
+    }
+    function checkedValues(name) {
+      return controls(name).filter(function (c) { return c.checked; }).map(function (c) { return c.value; });
+    }
+    function canal() { return el.canal.value === 'whatsapp' ? 'whatsapp' : 'instagram'; }
+
+    // État visuel des choix (repli sans :has())
+    function syncChoices() {
+      Array.prototype.forEach.call(form.querySelectorAll('.choice'), function (l) {
+        var i = l.querySelector('input');
+        l.classList.toggle('is-checked', !!(i && i.checked));
+      });
+    }
+    form.addEventListener('focusin', function (e) {
+      var l = e.target.closest && e.target.closest('.choice');
+      if (l && e.target.matches(':focus-visible')) l.classList.add('is-focus');
+    });
+    form.addEventListener('focusout', function (e) {
+      var l = e.target.closest && e.target.closest('.choice');
+      if (l) l.classList.remove('is-focus');
+    });
+    form.addEventListener('keyup', function (e) {
+      // Flèches dans un groupe radio : le focus change sans focusin « clavier » détectable partout.
+      var l = e.target.closest && e.target.closest('.choice');
+      if (l && e.target.matches(':focus-visible')) l.classList.add('is-focus');
+    });
+
+    function syncCanal() {
+      var c = canal();
+      champInsta.hidden = c !== 'instagram';
+      champWa.hidden = c !== 'whatsapp';
+    }
+
+    // Erreurs ---------------------------------------------------------------------
+    function wrapOf(name) { return form.querySelector('[data-field~="' + name + '"]'); }
+    function addDesc(c, id) {
+      var ids = (c.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
+      if (ids.indexOf(id) < 0) ids.push(id);
+      c.setAttribute('aria-describedby', ids.join(' '));
+    }
+    function removeDesc(c, id) {
+      var ids = (c.getAttribute('aria-describedby') || '').split(/\s+/).filter(function (x) { return x && x !== id; });
+      if (ids.length) c.setAttribute('aria-describedby', ids.join(' ')); else c.removeAttribute('aria-describedby');
+    }
+    function clearError(name) {
+      var id = 'erreur-' + name;
+      var p = document.getElementById(id);
+      if (!p) return;
+      p.parentNode.removeChild(p);
+      var w = wrapOf(name);
+      if (w) w.classList.remove('has-error');
+      controls(name).forEach(function (c) { c.removeAttribute('aria-invalid'); removeDesc(c, id); });
+    }
+    function setError(name, msg) {
+      clearError(name);
+      var w = wrapOf(name);
+      if (!w) return;
+      var id = 'erreur-' + name;
+      var p = document.createElement('p');
+      p.className = 'error';
+      p.id = id;
+      p.setAttribute('role', 'alert');
+      p.innerHTML = ALERT_ICON;
+      p.appendChild(document.createTextNode(msg));
+      w.appendChild(p);
+      w.classList.add('has-error');
+      controls(name).forEach(function (c) { c.setAttribute('aria-invalid', 'true'); addDesc(c, id); });
+    }
+    function showErrors(errs) {
+      errs.forEach(function (e) { setError(e[0], e[1]); });
+      if (!errs.length) return;
+      var first = controls(errs[0][0]);
+      var target = first.filter(function (c) { return c.checked; })[0] || first[0];
+      if (target) target.focus();
+    }
+    function clearAll(names) { names.forEach(clearError); }
+
+    var STEP1 = ['prenom', 'instagram', 'whatsapp', 'majeure'];
+    var STEP2 = ['pays', 'age', 'situation', 'disponibilites', 'message', 'consentement_rgpd'];
+
+    function validate1() {
+      var errs = [];
+      if (el.prenom.value.trim().length < 2) errs.push(['prenom', MSG.prenom]);
+      if (canal() === 'whatsapp') {
+        var w = normalizeWhatsapp(el.whatsapp.value);
+        if (w.empty) errs.push(['whatsapp', MSG.whatsappVide]);
+        else if (!w.ok) errs.push(['whatsapp', MSG.whatsappFormat]);
+      } else {
+        var h = el.instagram.value.trim();
+        if (!h) errs.push(['instagram', MSG.instagramVide]);
+        else if (!/^@?[A-Za-z0-9._]{1,30}$/.test(h)) errs.push(['instagram', MSG.instagramFormat]);
+      }
+      if (!el.majeure.checked) errs.push(['majeure', MSG.majeure]);
+      return errs;
+    }
+    function validate2() {
+      var errs = [];
+      if (!el.pays.value) errs.push(['pays', MSG.pays]);
+      var a = el.age.value.trim();
+      if (!a) errs.push(['age', MSG.ageVide]);
+      else if (!/^[0-9]{1,2}$/.test(a)) errs.push(['age', MSG.ageNombre]);
+      else if (parseInt(a, 10) < 18) errs.push(['age', MSG.ageMineur]);
+      if (!checkedValues('situation').length) errs.push(['situation', MSG.situation]);
+      if (!checkedValues('disponibilites').length) errs.push(['disponibilites', MSG.disponibilites]);
+      if (el.message.value.length > 1000) errs.push(['message', MSG.message]);
+      if (!el.consentement_rgpd.checked) errs.push(['consentement_rgpd', MSG.consentement]);
+      return errs;
+    }
+
+    // Étapes ------------------------------------------------------------------------
+    function goTo(n) {
+      step = n;
+      fs1.hidden = n !== 1;
+      fs2.hidden = n !== 2;
+      stepLabel.textContent = n === 2 ? 'Étape 2 sur 2' : 'Étape 1 sur 2';
+      stepName.textContent = n === 2 ? 'Ton profil' : 'Tes coordonnées';
+      stepSeg.classList.toggle('is-on', n === 2);
+      card.scrollIntoView({ block: 'start' });
+      title.focus({ preventScroll: true });
+    }
+
+    function setBusy(on) {
+      busy = on;
+      submitBtn.disabled = on;
+      if (on) submitBtn.setAttribute('aria-busy', 'true'); else submitBtn.removeAttribute('aria-busy');
+      submitLabel.textContent = on ? 'Envoi…' : 'Envoyer ma candidature';
+    }
+
+    function payload() {
+      var c = canal();
+      var utm = readUtm();
+      var data = {
+        soumis_le: new Date().toISOString(),
+        prenom: el.prenom.value.trim(),
+        canal: c,
+        instagram: c === 'instagram' ? el.instagram.value.trim().replace(/^@/, '') : '',
+        whatsapp: c === 'whatsapp' ? normalizeWhatsapp(el.whatsapp.value).value : '',
+        majeure: 'true',
+        pays: el.pays.value,
+        ville: el.ville.value.trim(),
+        age: String(parseInt(el.age.value.trim(), 10)),
+        situation: el.situation.value,
+        interets: checkedValues('interets').join(','),
+        disponibilites: checkedValues('disponibilites').join(','),
+        message: el.message.value.trim(),
+        consentement_rgpd: 'true',
+        version_consentement: form.getAttribute('data-consent-version') || '',
+        site_web: el.site_web.value
+      };
+      UTM_KEYS.forEach(function (k) { data[k] = utm[k] || ''; });
+      return data;
+    }
+
+    function post(data) {
+      if (!endpoint) {
+        // Mode démonstration (aperçu sans FORM_ENDPOINT) : aucun envoi.
+        if (window.console) console.info('[Dione] Mode démonstration, données non envoyées :', data);
+        return new Promise(function (resolve) { setTimeout(function () { resolve(true); }, 700); });
+      }
+      var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, TIMEOUT_MS);
+      return fetch(endpoint, {
+        method: 'POST',
+        body: new URLSearchParams(data),
+        credentials: 'omit',
+        redirect: 'follow',
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (res) {
+        if (!res.ok) return false;
+        return res.json().then(function (j) { return !!(j && j.ok === true); });
+      }).catch(function () { return false; }).then(function (ok) {
+        clearTimeout(timer);
+        return ok;
+      });
+    }
+
+    function next() {
+      clearAll(STEP1);
+      var errs = validate1();
+      if (errs.length) { showErrors(errs); return; }
+      goTo(2);
+    }
+
+    function send() {
+      clearAll(STEP2);
+      var errs1 = validate1();
+      if (errs1.length) { goTo(1); showErrors(errs1); return; }
+      var errs = validate2();
+      if (errs.length) { showErrors(errs); return; }
+      alertBox.hidden = true;
+
+      // Piège à robots rempli : succès affiché, rien n'est enregistré, pas d'événement Lead.
+      if (el.site_web.value) { window.location.assign('/merci'); return; }
+
+      var data = payload();
+      setBusy(true);
+      post(data).then(function (ok) {
+        if (!ok) {
+          setBusy(false);
+          alertBox.hidden = false;
+          return;
+        }
+        ssSet('dione_prenom', data.prenom);
+        ssSet('dione_canal', data.canal);
+        ssSet('dione_lead', '1');
+        window.location.assign('/merci');
+      });
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (busy) return;
+      if (step === 1) next(); else send();
+    });
+    form.querySelector('[data-back]').addEventListener('click', function () {
+      clearAll(STEP2);
+      alertBox.hidden = true;
+      goTo(1);
+    });
+
+    function onEdit(e) {
+      var name = e.target.name;
+      if (!name) return;
+      syncChoices();
+      if (name === 'canal') { syncCanal(); clearError('instagram'); clearError('whatsapp'); return; }
+      clearError(name);
+    }
+    form.addEventListener('input', onEdit);
+    form.addEventListener('change', onEdit);
+
+    syncChoices();
+    syncCanal();
+  }
+
+  // Fenêtre « Politique de confidentialité » ---------------------------------------------
+  var dialog = document.getElementById('politique-dialog');
+  if (dialog && typeof dialog.showModal === 'function') {
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-policy-open]');
+      if (!a) return;
+      e.preventDefault(); // le lien reste un vrai lien si la fenêtre n'est pas prise en charge
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    });
+    dialog.querySelector('[data-dialog-close]').addEventListener('click', function () { dialog.close(); });
+    dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+  }
+
+  // Bouton collant mobile --------------------------------------------------------------
+  var sticky = document.getElementById('sticky-cta');
+  var heroCta = document.querySelector('.hero__stage') || document.getElementById('hero-cta');
+  var apply = document.getElementById('candidature');
+  var footer = document.querySelector('.site-footer');
+  if (sticky && heroCta && apply && 'IntersectionObserver' in window) {
+    var state = { heroPassed: false, apply: false, footer: false, keyboard: false };
+    var update = function () {
+      var cookieOpen = document.documentElement.classList.contains('cookie-open');
+      var show = state.heroPassed && !state.apply && !state.footer && !state.keyboard && !cookieOpen;
+      sticky.classList.toggle('is-visible', show);
+    };
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        state.heroPassed = !en.isIntersecting && en.boundingClientRect.top < 0;
+      });
+      update();
+    }).observe(heroCta);
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.target === apply) state.apply = en.isIntersecting;
+        else state.footer = en.isIntersecting;
+      });
+      update();
+    }).observe(apply);
+    if (footer) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { state.footer = en.isIntersecting; });
+        update();
+      }).observe(footer);
+    }
+    // Clavier affiché : un champ de saisie a le focus.
+    var isTyping = function (t) { return t && t.matches && t.matches('input:not([type=checkbox]):not([type=radio]), select, textarea'); };
+    document.addEventListener('focusin', function (e) { state.keyboard = isTyping(e.target); update(); });
+    document.addEventListener('focusout', function () { state.keyboard = false; setTimeout(update, 50); });
+    document.addEventListener('dione:cookie', update);
+    update();
+  }
+
+  // Apparition des sections au défilement ------------------------------------------------
+  // Seules les sections encore sous l'écran au chargement sont masquées : rien ne clignote.
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!calm && 'IntersectionObserver' in window) {
+    var revealer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('is-revealed');
+        revealer.unobserve(en.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    Array.prototype.forEach.call(document.querySelectorAll('main .section'), function (s) {
+      if (s.getBoundingClientRect().top < window.innerHeight) return;
+      s.classList.add('reveal');
+      revealer.observe(s);
+    });
+  }
+})();

@@ -1,0 +1,31 @@
+{
+  "_aide": "Remplace chaque valeur entre crochets [À COMPLÉTER …]. Tant qu'il en reste une, la mise en ligne (npm run build:strict, lancé par Netlify en production) échoue. Pour les trois champs marqués « sinon chaîne vide », mets \"\" si tu n'as rien à préciser.",
+
+  "fondateur_nom": "",
+  "fondateur_parcours": "Ingénieur logiciel de 27 ans, j'aime l'univers de la création de contenu sur les réseaux sociaux. Mon rôle : t'aider à organiser ton activité, gérer les messages et suivre tes résultats, sans jamais décider à ta place de ce que tu publies.",
+  "siret": "[À COMPLÉTER : SIRET]",
+  "email": "contact@dioneagency.fr",
+  "delai_reponse": "24 h",
+
+  "conditions_sortie": "Tu peux mettre fin au contrat à tout moment, avec un préavis écrit de 30 jours.",
+  "modalites_paiement": "Les plateformes te versent tes revenus directement sur ton compte bancaire, selon leur propre calendrier. Je t'envoie ensuite une facture pour la part de l'agence, que tu règles par virement.",
+  "temps_minimum": "Le contrat prévoit au moins 30 photos ou vidéos par mois, pour permettre une publication chaque jour.",
+  "repartition_revenus": "",
+  "duree_contrat": "Un an, renouvelé automatiquement chaque année. Tu peux y mettre fin à tout moment avec un préavis de 30 jours.",
+
+  "instagram_officiel": "[À COMPLÉTER : @ Instagram officiel]",
+  "whatsapp_officiel": "[À COMPLÉTER : numéro WhatsApp officiel]",
+
+  "editeur": {
+    "nom": "[À COMPLÉTER : nom ou raison sociale]",
+    "statut": "[À COMPLÉTER : statut juridique, ex. entrepreneur individuel]",
+    "adresse": "[À COMPLÉTER : adresse du siège]"
+  },
+  "hebergeur": "Netlify, Inc., [À COMPLÉTER : adresse postale de Netlify, à reprendre sur netlify.com], États-Unis",
+
+  "conservation": "6 mois",
+  "version_consentement": "2026-11",
+
+  "note_merci_validee": false,
+  "politique_validee": true
+}

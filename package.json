@@ -1,0 +1,12 @@
+{
+  "name": "dione-agency-site",
+  "private": true,
+  "type": "module",
+  "description": "Landing de recrutement Dione Agency (statique, Netlify).",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:strict": "node scripts/build.mjs --strict",
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

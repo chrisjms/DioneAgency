@@ -1,0 +1,67 @@
+# Dione Agency · site
+
+Landing de recrutement (`/`), page de remerciement (`/merci`), mentions légales, politique de confidentialité, page 404. HTML et CSS statiques, JavaScript limité au formulaire, au bandeau cookies et au bouton collant. Aucune dépendance : Node 20 suffit.
+
+Référence fonctionnelle : le dossier `../dione-agency-handoff/` (textes, spec du formulaire, design system).
+
+## Commandes
+
+```sh
+npm run dev            # construit dist/ puis sert le site sur http://localhost:8080
+npm run build          # aperçu : les repères [À COMPLÉTER …] sont masqués sur le site et listés dans le terminal
+npm run build:strict   # mise en ligne : échoue s'il reste un repère ou si une variable manque
+```
+
+Sans `FORM_ENDPOINT`, le formulaire tourne en **mode démonstration** : il valide tout, n'envoie rien et redirige vers `/merci`.
+
+## Ce qu'il reste à fournir
+
+1. **`src/infos.json`** : toutes les valeurs `[À COMPLÉTER …]` (nom, SIRET, éditeur, conditions de sortie, paiement, comptes officiels, etc.). Pour `temps_minimum`, `repartition_revenus` et `duree_contrat`, mets `""` si tu n'as rien à préciser : le texte par défaut s'affiche alors seul. Passe `note_merci_validee` et `politique_validee` à `true` une fois les textes validés (politique relue par ton avocat).
+2. **Photos dans `src/images/`**, noms exacts. Le site affiche un emplacement provisoire tant qu'un fichier manque.
+
+   | Fichier | Dimensions | Poids max |
+   |---|---|---|
+   | `christopher.avif` + `.webp` | 880 × 1080 | 80 Ko |
+   | `christopher-avatar.webp` | 120 × 120 | 8 Ko |
+   | `ambiance-bureau.avif` + `.webp` | 960 × 600 | 60 Ko |
+
+   Conversion possible avec `cwebp -q 78` et `avifenc -q 60`. Le fond du hero utilise les 9 photos de `src/images/film/` (`film-1` à `film-9`, en 400 × 500 et 720 × 900, .avif et .webp) : 3 colonnes de 3 (1-4-7, 2-5-8, 3-6-9), décoratives (`alt` vide).
+3. **Variables Netlify** (Site configuration > Environment variables) : `META_PIXEL_ID` et `FORM_ENDPOINT`. En local : copier `.env.example` en `.env`.
+
+## Mise en ligne sur Netlify
+
+1. Pousser le dossier `site/` dans un dépôt Git (ou utiliser `netlify deploy`). Si le dépôt contient aussi le dossier de handoff, indiquer `site` comme « Base directory ».
+2. Netlify lit `netlify.toml` : build strict en production, build tolérant pour les aperçus de branche.
+3. Domaine : `dioneagency.fr` en principal, `www` redirigé. HTTPS activé par Netlify.
+4. En-têtes de sécurité (CSP comprise) dans `netlify.toml`. La CSP autorise uniquement le site, Google Apps Script et Meta.
+
+## Formulaire → Google Sheets
+
+Script prêt dans `apps-script/Code.gs`, instructions en tête du fichier. Il refait toute la validation, refuse les moins de 18 ans, neutralise les formules, limite à 30 envois par heure, ignore le piège à robots, horodate côté serveur et supprime chaque semaine les candidatures **non retenues de plus de 6 mois**. Pour garder une candidature, coche la colonne `retenue`.
+
+Le Google Sheet ne doit être partagé avec personne, et le compte Google doit avoir la validation en deux étapes.
+
+## Pixel Meta
+
+- Chargé uniquement après « Tout accepter » ; `PageView` à ce moment-là, `Lead` une seule fois sur `/merci` après un envoi réussi.
+- Dans le Gestionnaire d'événements Meta, **désactiver la correspondance avancée automatique et la configuration automatique des événements** pour ce pixel : sinon Meta peut lire les champs du formulaire. Le code appelle déjà `fbq('set', 'autoConfig', false, …)`.
+
+## Contrôle avant mise en ligne
+
+`build:strict` refuse la publication si le HTML contient `[À `, `[DÉLAI]`, `[NOM`, `<mark`, `{prenom}` ou `{canal}`, ou si `META_PIXEL_ID` / `FORM_ENDPOINT` manquent ou sont mal formés.
+
+## Organisation
+
+```
+src/infos.json          toutes les informations à compléter
+src/pages/              une page par fichier ; bloc <!--page {…}--> en tête (titre, description, route)
+src/partials/           en-tête, footer, formulaire, bandeau cookies, texte de la politique
+src/assets/css/main.css tokens du design system + composants
+src/assets/js/          consent.js (cookies, pixel, Lead), landing.js (formulaire, bouton collant), merci.js
+src/icons/              icônes SVG du handoff, insérées en ligne
+src/static/             favicon, icône Apple, image de partage (og.png), robots.txt
+apps-script/Code.gs     réception des candidatures dans Google Sheets
+scripts/build.mjs       gabarits, typographie (espaces insécables), repères, contrôle
+```
+
+Gabarits : `{{clé}}` (valeur de `infos.json`, échappée), `{{> partiel}}`, `{{icon:nom}}`, `{{img:clé}}`, `{{asset:/chemin}}` (fichier versionné par empreinte).

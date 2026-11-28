@@ -1,0 +1,122 @@
+<div class="form-card" id="formulaire">
+<noscript><p class="form-alert form-alert--static">Le formulaire a besoin de JavaScript. Active-le, ou écris-moi à <a href="mailto:{{email}}">{{email}}</a>.</p></noscript>
+<form class="form" id="candidature-form" novalidate aria-labelledby="candidature-titre" data-endpoint="{{endpoint}}" data-consent-version="{{version_consentement}}">
+
+<div class="steps-ind">
+<h3 class="steps-ind__title" id="form-step-title" tabindex="-1"><span data-step-label>Étape 1 sur 2</span><span class="sr-only"> · </span><span class="steps-ind__name" data-step-name>Tes coordonnées</span></h3>
+<div class="steps-ind__bar" aria-hidden="true"><span class="is-on"></span><span data-step-seg></span></div>
+</div>
+
+<fieldset class="fs" id="etape-1">
+<legend class="sr-only">Étape 1 sur 2 : tes coordonnées</legend>
+
+<div class="field" data-field="prenom">
+<label class="label" for="f-prenom">Prénom ou pseudo</label>
+<input class="input" id="f-prenom" name="prenom" type="text" autocomplete="given-name" maxlength="40" placeholder="Ex. Léa" required>
+</div>
+
+<fieldset class="group">
+<legend class="label">Où préfères-tu que je te réponde ?</legend>
+<div class="choices choices--2">
+<label class="choice"><input type="radio" name="canal" value="instagram" checked>Instagram</label>
+<label class="choice"><input type="radio" name="canal" value="whatsapp">WhatsApp</label>
+</div>
+</fieldset>
+
+<div class="field" data-field="instagram" id="champ-instagram">
+<label class="label" for="f-instagram">Ton @ Instagram</label>
+<input class="input" id="f-instagram" name="instagram" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="31" placeholder="@tonpseudo">
+</div>
+
+<div class="field" data-field="whatsapp" id="champ-whatsapp" hidden>
+<label class="label" for="f-whatsapp">Ton numéro WhatsApp</label>
+<input class="input" id="f-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+33 6 12 34 56 78" aria-describedby="aide-whatsapp">
+<p class="help" id="aide-whatsapp">Avec l'indicatif de ton pays.</p>
+</div>
+
+<div class="field" data-field="majeure">
+<label class="choice confirm"><input type="checkbox" name="majeure" value="true" required><span>Je confirme avoir 18 ans ou plus</span></label>
+</div>
+
+<button type="submit" class="btn btn--primary btn--block" data-next>Continuer{{icon:fleche-droite}}</button>
+<p class="form-note">Aucune photo, aucune pièce d'identité, aucun nom de famille demandés.</p>
+</fieldset>
+
+<fieldset class="fs" id="etape-2" hidden>
+<legend class="sr-only">Étape 2 sur 2 : ton profil</legend>
+
+<div class="field" data-field="pays">
+<label class="label" for="f-pays">Pays</label>
+<select class="input" id="f-pays" name="pays" autocomplete="country-name" required>
+<option value="">Choisir un pays</option>
+<option>France</option>
+<option>Belgique</option>
+<option>Suisse</option>
+<option>Canada</option>
+<option>Luxembourg</option>
+<option>Maroc</option>
+<option>Algérie</option>
+<option>Tunisie</option>
+<option>Autre</option>
+</select>
+</div>
+
+<div class="row" data-field="age">
+<div class="field">
+<label class="label" for="f-ville">Ville <span class="opt">(facultatif)</span></label>
+<input class="input" id="f-ville" name="ville" type="text" autocomplete="address-level2" maxlength="60">
+</div>
+<div class="field">
+<label class="label" for="f-age">Âge</label>
+<input class="input" id="f-age" name="age" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="2" placeholder="Ex. 24" required>
+</div>
+</div>
+
+<fieldset class="group" data-field="situation">
+<legend class="label">Ta situation</legend>
+<div class="choices">
+<label class="choice"><input type="radio" name="situation" value="debutante">Je débute</label>
+<label class="choice"><input type="radio" name="situation" value="creatrice">Je crée déjà du contenu</label>
+<label class="choice"><input type="radio" name="situation" value="plateforme">Je suis déjà sur une plateforme</label>
+</div>
+</fieldset>
+
+<fieldset class="group">
+<legend class="label">Ce qui t'intéresse le plus <span class="opt">(facultatif)</span></legend>
+<div class="choices choices--2 choices--small">
+<label class="choice"><input type="checkbox" name="interets" value="messages">Gestion des messages</label>
+<label class="choice"><input type="checkbox" name="interets" value="strategie">Stratégie</label>
+<label class="choice"><input type="checkbox" name="interets" value="demarrage">Démarrage</label>
+<label class="choice"><input type="checkbox" name="interets" value="autre">Autre</label>
+</div>
+</fieldset>
+
+<fieldset class="group" data-field="disponibilites">
+<legend class="label">Tes disponibilités pour un appel</legend>
+<div class="choices choices--3">
+<label class="choice"><input type="checkbox" name="disponibilites" value="matin">Matin</label>
+<label class="choice"><input type="checkbox" name="disponibilites" value="apres_midi">Après-midi</label>
+<label class="choice"><input type="checkbox" name="disponibilites" value="soir">Soir</label>
+</div>
+</fieldset>
+
+<div class="field" data-field="message">
+<label class="label" for="f-message">Un message ? <span class="opt">(facultatif)</span></label>
+<textarea class="input" id="f-message" name="message" rows="4" maxlength="1000" placeholder="Une question, une précision sur ta situation…"></textarea>
+</div>
+
+<div class="field" data-field="consentement_rgpd">
+<label class="choice confirm confirm--rgpd"><input type="checkbox" name="consentement_rgpd" value="true" required><span>J'accepte que Dione Agency utilise ces informations pour me contacter au sujet de ma candidature. <a href="/politique-de-confidentialite" data-policy-open>Politique de confidentialité</a></span></label>
+</div>
+
+<div class="form-alert" id="form-alert" role="alert" hidden>{{icon:alerte}}<p>L'envoi n'a pas abouti. Vérifie ta connexion et réessaie. Si le problème continue, écris-moi à <a href="mailto:{{email}}">{{email}}</a>.</p></div>
+
+<div class="actions">
+<button type="submit" class="btn btn--primary btn--block" data-submit><span class="spinner" aria-hidden="true"></span><span data-submit-label>Envoyer ma candidature</span></button>
+<button type="button" class="btn-link" data-back>Revenir à l'étape 1</button>
+</div>
+</fieldset>
+
+<div class="hp" aria-hidden="true"><label for="f-site">Ne pas remplir</label><input id="f-site" type="text" name="site_web" tabindex="-1" autocomplete="off"></div>
+</form>
+</div>

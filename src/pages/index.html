@@ -1,0 +1,217 @@
+<!--page {
+  "route": "/",
+  "title": "Dione Agency · Accompagnement de créatrices de contenu (18+)",
+  "description": "Dione Agency accompagne des créatrices sur des plateformes de contenu par abonnement. Cadre clair, contrat écrit, une personne dédiée qui te suit. Réservé aux personnes majeures.",
+  "robots": "index, follow",
+  "scripts": ["landing"]
+}-->
+{{> head}}
+<body data-page="landing">
+{{> header}}
+<main id="contenu">
+
+<section class="hero" id="top">
+<div class="hero__stage">
+{{img:film}}
+<div class="wrap hero__content">
+<p class="eyebrow">Agence d'accompagnement pour créatrices</p>
+<h1 class="h1">Tu crées du contenu ? On t'accompagne, tu <em>gardes le contrôle.</em></h1>
+<p class="lead">Dione Agency accompagne des créatrices sur des plateformes de contenu par abonnement. Un cadre clair, un contrat écrit et une personne dédiée qui te suit au quotidien. Réservé aux personnes majeures.</p>
+<div class="hero__cta">
+<a class="btn btn--primary" id="hero-cta" href="#candidature">Postuler{{icon:fleche-bas}}</a>
+<p class="hero__note">Formulaire en 2 étapes. Ni photo ni pièce d'identité demandées.</p>
+</div>
+</div>
+</div>
+<div class="perfs" aria-hidden="true"></div>
+<div class="wrap hero__below">
+<div class="founder">
+{{img:avatar}}
+<div>
+<p class="founder__name">{{fondateur}}, fondateur</p>
+<p class="founder__text">C'est moi qui lis ta candidature et qui te réponds.</p>
+</div>
+</div>
+<ul class="trust" aria-label="Nos engagements">
+<li>{{icon:contrat}}Contrat écrit</li>
+<li>{{icon:identite}}Majorité vérifiée en visio</li>
+<li>{{icon:bouclier}}Candidature confidentielle</li>
+</ul>
+</div>
+</section>
+
+<section class="section section--paper" id="accompagnement" aria-labelledby="accompagnement-titre">
+<div class="wrap">
+<div class="head">
+<p class="eyebrow">Ce que nous faisons</p>
+<h2 class="h2" id="accompagnement-titre">Un accompagnement concret, au quotidien</h2>
+<p class="lead">Tu crées le contenu. Nous prenons en charge ce qui te prend du temps et nous t'aidons à structurer ton activité.</p>
+</div>
+<div class="cards">
+<article class="card">
+<span class="card__icon">{{icon:message}}</span>
+<h3 class="h3">Gestion des messages</h3>
+<p>Avec ton accord et selon les limites que tu fixes, nous t'aidons à répondre aux messages de tes abonnés, pour que tu ne sois pas seule face à ta messagerie.</p>
+</article>
+<article class="card">
+<span class="card__icon">{{icon:boussole}}</span>
+<h3 class="h3">Stratégie et visibilité</h3>
+<p>Nous mettons en place sur les réseaux sociaux des stratégies de publication pensées pour t'amener de nouveaux abonnés, dans le respect des limites que tu as fixées. Tu gardes le contrôle de ton image.</p>
+</article>
+<article class="card">
+<span class="card__icon">{{icon:suivi}}</span>
+<h3 class="h3">Suivi personnalisé</h3>
+<p>Des points réguliers et des réponses claires à tes questions, du démarrage jusqu'au quotidien.</p>
+</article>
+<article class="card">
+<span class="card__icon">{{icon:contrat}}</span>
+<h3 class="h3">Démarches administratives</h3>
+<p>Nous t'aidons à créer ta micro-entreprise et te mettons en relation avec un expert-comptable de confiance, gratuitement pour la création.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section class="section" id="transparence" aria-labelledby="transparence-titre">
+<div class="wrap">
+<div class="transp">
+<div class="transp__head">
+<p class="eyebrow eyebrow--accent">Transparence</p>
+<h2 class="h2" id="transparence-titre">Ce qu'il faut savoir avant de postuler</h2>
+<p class="lead">Nous préférons être clairs dès maintenant plutôt que de te le dire plus tard.</p>
+</div>
+<div class="transp__items">
+<div class="transp__item"><h3 class="h3">De quoi il s'agit</h3><p>Dione Agency accompagne des créatrices sur des plateformes de contenu par abonnement. Ces plateformes peuvent inclure du contenu pour adultes.</p></div>
+<div class="transp__item"><h3 class="h3">C'est toi qui décides</h3><p>Tu choisis toi-même ce que tu publies et ce que tu ne publies pas. Personne ne t'impose un type de contenu.</p></div>
+<div class="transp__item"><h3 class="h3">Rien sans contrat écrit</h3><p>Notre collaboration ne commence qu'après la signature d'un contrat écrit, que tu as le temps de lire avant de t'engager.</p></div>
+<div class="transp__item"><h3 class="h3">Réservé aux personnes majeures</h3><p>Ta majorité est vérifiée en visio, sur présentation d'une pièce d'identité, avant toute collaboration.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section section--paper" id="fondateur" aria-labelledby="fondateur-titre">
+<div class="wrap about">
+<div class="head about__head">
+<p class="eyebrow">Qui suis-je</p>
+<h2 class="h2" id="fondateur-titre">À qui tu vas parler</h2>
+</div>
+<div class="media about__media">{{img:portrait}}</div>
+<div class="about__body">
+<div>
+<p class="about__name">{{fondateur}}</p>
+<p class="about__role">Fondateur de Dione Agency</p>
+</div>
+<p class="lead">Je m'appelle Christopher et j'ai fondé Dione Agency. C'est moi qui te contacterai après ta candidature.</p>
+<p class="lead">{{fondateur_parcours}}</p>
+<div class="contact-box">
+<p class="contact-box__title">Une question avant de postuler ?</p>
+<a href="mailto:{{email}}">{{icon:mail}}{{email}}</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" aria-labelledby="etapes-titre">
+<div class="wrap">
+<div class="head">
+<p class="eyebrow">Comment ça se passe</p>
+<h2 class="h2" id="etapes-titre">Trois étapes, à ton rythme</h2>
+</div>
+<ol class="steps">
+<li class="step"><span class="step__num" aria-hidden="true">1</span><div class="step__body"><h3 class="h3">Tu postules</h3><p>Tu remplis le formulaire en bas de cette page. Aucune photo ni pièce d'identité à envoyer.</p></div></li>
+<li class="step"><span class="step__num" aria-hidden="true">2</span><div class="step__body"><h3 class="h3">Je te réponds sous {{delai_reponse}}</h3><p>Je te contacte sur le canal que tu as choisi, Instagram ou WhatsApp, pour un premier échange.</p></div></li>
+<li class="step"><span class="step__num" aria-hidden="true">3</span><div class="step__body"><h3 class="h3">Visio de présentation</h3><p>Nous faisons connaissance en visio et je vérifie ta majorité sur présentation d'une pièce d'identité. Si nous décidons de travailler ensemble, nous signons un contrat écrit.</p></div></li>
+</ol>
+</div>
+</section>
+
+<section class="section section--paper" aria-labelledby="garanties-titre">
+<div class="wrap">
+<div class="head">
+<p class="eyebrow">Tes garanties</p>
+<h2 class="h2" id="garanties-titre">Ce sur quoi tu peux compter</h2>
+</div>
+<ul class="guarantees">
+<li class="guarantee">{{icon:check-cercle}}<div><h3 class="h3">Tu fixes tes limites</h3><p>Les contenus que tu refuses sont listés en annexe du contrat. Si une publication te porte préjudice, tu peux demander son retrait.</p></div></li>
+<li class="guarantee">{{icon:check-cercle}}<div><h3 class="h3">Tu peux arrêter</h3><p>{{conditions_sortie}} C'est écrit dans le contrat.</p></div></li>
+<li class="guarantee">{{icon:check-cercle}}<div><h3 class="h3">Un contrat écrit</h3><p>Les engagements de chacun sont écrits noir sur blanc, et tu les lis avant de signer.</p></div></li>
+<li class="guarantee">{{icon:check-cercle}}<div><h3 class="h3">Ton site personnel t'appartient</h3><p>Nous t'offrons ton propre site pour le lien de ta bio, avec un nom de domaine enregistré à ton nom. Tu le gardes si tu arrêtes.</p></div></li>
+<li class="guarantee">{{icon:check-cercle}}<div><h3 class="h3">Tu démarres en règle</h3><p>Nous t'aidons à créer ta micro-entreprise, avec un expert-comptable de confiance. Son aide est gratuite pour la création.</p></div></li>
+<li class="guarantee">{{icon:check-cercle}}<div><h3 class="h3">Confidentialité</h3><p>Les informations que tu nous transmets servent uniquement à traiter ta candidature. Elles ne sont ni vendues ni publiées.</p></div></li>
+</ul>
+</div>
+</section>
+
+<section class="section" aria-labelledby="conditions-titre">
+<div class="wrap">
+<div class="head">
+<p class="eyebrow">Conditions</p>
+<h2 class="h2" id="conditions-titre">Tu connais les conditions avant de t'engager</h2>
+</div>
+<dl class="conds">
+<div class="cond"><dt>Répartition des revenus</dt>{{raw:conditions_repartition_html}}</div>
+<div class="cond"><dt>Durée du contrat</dt>{{raw:conditions_duree_html}}</div>
+<div class="cond"><dt>Exclusivité</dt><dd>Pendant le contrat, tu travailles uniquement avec Dione Agency pour la gestion de tes plateformes. Tu restes libre de faire appel à un photographe ou à un vidéaste.</dd></div>
+</dl>
+</div>
+</section>
+
+<section class="section section--paper" id="faq" aria-labelledby="faq-titre">
+<div class="wrap faq-grid">
+<div class="head">
+<p class="eyebrow">Questions fréquentes</p>
+<h2 class="h2" id="faq-titre">Les questions qu'on nous pose</h2>
+</div>
+<div class="faq">
+<details open><summary>Faut-il de l'expérience ?{{icon:chevron-bas}}</summary><p class="faq__answer">Non. Tu peux postuler que tu sois débutante ou déjà créatrice. Nous faisons le point sur ta situation lors de notre premier échange.</p></details>
+<details><summary>Dois-je montrer mon visage ?{{icon:chevron-bas}}</summary><p class="faq__answer">Non, ce n'est pas une obligation. Si tu ne veux pas le montrer, nous l'inscrivons dans les limites ajoutées au contrat.</p></details>
+<details><summary>Mes proches le sauront-ils ?{{icon:chevron-bas}}</summary><p class="faq__answer">Ta candidature est traitée de façon confidentielle et tu peux travailler sous pseudonyme. En revanche, aucun contenu publié en ligne n'est totalement à l'abri d'être reconnu ou partagé. Nous préférons te le dire clairement et en parler avec toi avant que tu ne publies quoi que ce soit.</p></details>
+<details><summary>Combien de temps faut-il y consacrer ?{{icon:chevron-bas}}</summary><p class="faq__answer">Tu organises ton temps comme tu le souhaites.{{raw:temps_minimum_html}}</p></details>
+<details><summary>Quand suis-je payée ?{{icon:chevron-bas}}</summary><p class="faq__answer">{{modalites_paiement}} Tout cela est écrit dans le contrat, que tu lis avant de signer.</p></details>
+<details><summary>Je n'ai pas de statut, comment déclarer mes revenus ?{{icon:chevron-bas}}</summary><p class="faq__answer">C'est une question fréquente. Nous t'aidons à créer ta micro-entreprise, et un expert-comptable de confiance t'accompagne gratuitement pour cette étape. Si tu as besoin de lui ensuite, par exemple pour tes déclarations, ses tarifs te sont présentés avant, et tu restes libre de choisir un autre comptable.</p></details>
+<details><summary>Puis-je arrêter ?{{icon:chevron-bas}}</summary><p class="faq__answer">Oui. {{conditions_sortie}} C'est écrit dans le contrat, que tu lis avant de signer.</p></details>
+</div>
+</div>
+</section>
+
+<section class="section" id="candidature" aria-labelledby="candidature-titre">
+<div class="wrap apply">
+<div class="apply__aside">
+<div class="head head--tight">
+<p class="eyebrow">Candidature</p>
+<h2 class="h2" id="candidature-titre">Postuler</h2>
+<p class="lead">Deux étapes courtes. Je te réponds personnellement sous {{delai_reponse}}, sur le canal que tu choisis.</p>
+</div>
+<ul class="reassure">
+<li>{{icon:check}}Aucune photo ni pièce d'identité demandées</li>
+<li>{{icon:check}}Je te réponds sur le canal que tu choisis</li>
+<li>{{icon:check}}Tes réponses servent uniquement à traiter ta candidature</li>
+</ul>
+<div class="media apply__media">{{img:ambiance}}</div>
+</div>
+{{> formulaire}}
+</div>
+</section>
+
+</main>
+{{> footer}}
+
+<div class="sticky" id="sticky-cta">
+<p class="sticky__text">Formulaire en 2 étapes</p>
+<a class="btn btn--primary" href="#candidature">Postuler</a>
+</div>
+
+<dialog class="policy-dialog" id="politique-dialog" aria-labelledby="politique-dialog-titre">
+<div class="policy-dialog__bar">
+<h2 class="policy-dialog__title" id="politique-dialog-titre">Politique de confidentialité</h2>
+<button type="button" class="btn-link" data-dialog-close>Fermer</button>
+</div>
+<div class="policy-dialog__body prose">
+{{> politique-contenu}}
+</div>
+</dialog>
+
+{{> cookie-banner}}
+</body>
+</html>
