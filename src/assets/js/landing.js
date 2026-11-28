@@ -368,6 +368,51 @@
     update();
   }
 
+  // Garanties : accordéon sur mobile ---------------------------------------------------------
+  // Chaque titre devient un bouton qui déplie son détail. Sans JS ou au-dessus de 768px, tout reste affiché.
+  var garanties = document.querySelector('.guarantees');
+  if (garanties && window.matchMedia) {
+    var petitEcran = window.matchMedia('(max-width: 767.98px)');
+    var chevron = document.querySelector('.faq summary .icon');
+    var items = Array.prototype.map.call(garanties.querySelectorAll('.guarantee'), function (li, i) {
+      var h = li.querySelector('h4');
+      var p = li.querySelector('p');
+      p.id = p.id || 'garantie-' + (i + 1);
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'guarantee__toggle';
+      btn.setAttribute('aria-controls', p.id);
+      btn.addEventListener('click', function () {
+        var ouvert = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', String(ouvert));
+        p.hidden = !ouvert;
+        li.classList.toggle('is-open', ouvert);
+      });
+      return { li: li, h: h, p: p, btn: btn, titre: h.textContent };
+    });
+    var appliquer = function () {
+      garanties.classList.toggle('is-accordion', petitEcran.matches);
+      items.forEach(function (it) {
+        if (petitEcran.matches && !it.btn.parentNode) {
+          it.btn.textContent = it.titre;
+          if (chevron) it.btn.appendChild(chevron.cloneNode(true));
+          it.h.textContent = '';
+          it.h.appendChild(it.btn);
+          it.btn.setAttribute('aria-expanded', 'false');
+          it.p.hidden = true;
+          it.li.classList.remove('is-open');
+        } else if (!petitEcran.matches && it.btn.parentNode) {
+          it.h.textContent = it.titre;
+          it.p.hidden = false;
+          it.li.classList.remove('is-open');
+        }
+      });
+    };
+    appliquer();
+    if (petitEcran.addEventListener) petitEcran.addEventListener('change', appliquer);
+    else if (petitEcran.addListener) petitEcran.addListener(appliquer);
+  }
+
   // Apparition des sections au défilement ------------------------------------------------
   // Seules les sections encore sous l'écran au chargement sont masquées : rien ne clignote.
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

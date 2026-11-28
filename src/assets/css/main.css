@@ -393,6 +393,17 @@ mark.todo {
 .guarantee:first-child { border-top: 1px solid var(--color-line); }
 .guarantee .icon { width: 24px; height: 24px; flex: none; margin-top: 1px; color: var(--color-accent); stroke-width: 1.75; }
 .guarantee div { display: flex; flex-direction: column; gap: 6px; }
+/* Mobile : accordéon (classe posée par landing.js) */
+.guarantees.is-accordion .guarantee { padding-block: 8px; }
+.guarantees.is-accordion .guarantee > .icon { margin-top: 10px; }
+.guarantees.is-accordion .guarantee div { flex: 1; min-width: 0; gap: 0; }
+.guarantees.is-accordion .guarantee p { padding: 2px 32px 12px 0; }
+.guarantee__toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px;
+  padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer;
+}
+.guarantee__toggle .icon { flex: none; width: 20px; height: 20px; color: var(--color-ink); stroke-width: 1.75; transition: transform var(--duration) var(--ease); }
+.guarantee.is-open .guarantee__toggle .icon { transform: rotate(180deg); }
 .conds { display: grid; gap: 14px; }
 .cond {
   display: flex; flex-direction: column; gap: 8px; padding: 22px;
