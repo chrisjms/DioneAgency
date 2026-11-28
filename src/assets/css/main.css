@@ -109,7 +109,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 img { display: block; max-width: 100%; height: auto; }
 button { font: inherit; color: inherit; }
@@ -367,30 +367,32 @@ mark.todo {
 @media (min-width: 768px) { .step { flex-direction: column; gap: 20px; padding: 28px; } .step__body { gap: 10px; } }
 @media (min-width: 1024px) { .steps { gap: 20px; } .step { padding: 32px; } }
 
-/* Garanties ------------------------------------------------------------------------------ */
+/* Garanties et conditions : 2 colonnes à partir de 768px ------------------------------------ */
+.engage { display: grid; gap: 40px; }
+.engage__title { font: var(--text-eyebrow); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 14px; }
 .guarantees { display: grid; }
 .guarantee { display: flex; gap: 14px; padding-block: 20px; border-bottom: 1px solid var(--color-line); }
 .guarantee:first-child { border-top: 1px solid var(--color-line); }
-.guarantee .icon { width: 24px; height: 24px; margin-top: 1px; color: var(--color-accent); stroke-width: 1.75; }
+.guarantee .icon { width: 24px; height: 24px; flex: none; margin-top: 1px; color: var(--color-accent); stroke-width: 1.75; }
 .guarantee div { display: flex; flex-direction: column; gap: 6px; }
-@media (min-width: 768px) {
-  .guarantees { grid-template-columns: 1fr 1fr; column-gap: 64px; }
-  .guarantee { padding-block: 28px; }
-  .guarantee:nth-child(2) { border-top: 1px solid var(--color-line); }
-}
-
-/* Conditions ------------------------------------------------------------------------------ */
 .conds { display: grid; gap: 14px; }
 .cond {
   display: flex; flex-direction: column; gap: 8px; padding: 22px;
-  border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-paper);
+  border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-cream);
 }
-.cond dt { font: var(--text-eyebrow); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-muted); }
+.cond dt { font: 600 17px/1.35 var(--font-sans); color: var(--color-ink); }
 .cond dd { color: var(--color-ink); }
 .cond .cond__todo, .cond .cond__sub { font: var(--text-small); color: var(--color-muted); }
-@media (min-width: 768px) { .conds { grid-template-columns: 1fr 1fr; gap: 20px; } .cond { padding: 30px; } }
-@media (min-width: 768px) and (max-width: 1023.98px) { .cond:last-child:nth-child(odd) { grid-column: 1 / -1; } }
-@media (min-width: 1024px) { .conds { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 768px) {
+  .engage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  .engage__title { margin-bottom: 18px; }
+}
+@media (min-width: 1024px) {
+  .engage { column-gap: 72px; }
+  .guarantee { padding-block: 24px; }
+  .conds { gap: 16px; }
+  .cond { padding: 28px; }
+}
 
 /* FAQ ---------------------------------------------------------------------------------------- */
 .faq { border-top: 1px solid var(--color-line); }

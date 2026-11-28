@@ -76,7 +76,11 @@ function conditionHtml(value) {
 const computed = {
   fondateur: ['Christopher', String(infos.fondateur_nom || '').trim()].filter(Boolean).join(' '),
   conditions_repartition_html: conditionHtml(infos.repartition_revenus),
-  conditions_duree_html: conditionHtml(infos.duree_contrat),
+  // Durée et conditions de sortie réunies dans une seule carte (section Garanties et conditions)
+  conditions_duree_html: `<dd>${esc([
+    filled(infos.duree_contrat) ? infos.duree_contrat : FALLBACK_CONDITION,
+    filled(infos.conditions_sortie) ? infos.conditions_sortie : '',
+  ].filter(Boolean).join(' '))}</dd>`,
   temps_minimum_html: infos.temps_minimum ? ` ${esc(infos.temps_minimum)}` : '',
 };
 
