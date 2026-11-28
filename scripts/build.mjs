@@ -128,14 +128,13 @@ const IMAGES = {
     placeholder: null, // rond sable « Photo »
   },
   ambiance: {
-    needs: ['film/film-3-720.avif', 'film/film-3-720.webp'],
-    // Photo 3 de la pellicule. Sur mobile (encart masqué), l'<img> pointe vers un GIF vide : rien n'est téléchargé.
+    needs: ['candidature/candidature.webp'],
+    // Photo Unsplash (Gabrielle Henderson). Sur mobile (encart masqué), l'<img> pointe vers un GIF vide : rien n'est téléchargé.
     html: () => `<picture>
-<source media="(min-width: 1024px)" type="image/avif" srcset="/images/film/film-3-720.avif">
-<source media="(min-width: 1024px)" type="image/webp" srcset="/images/film/film-3-720.webp">
-<img src="${PLACEHOLDER_GIF}" width="720" height="900" alt="Illustration générée par IA : une jeune femme souriante, accoudée à la terrasse d'un café parisien, devant un café crème et un croissant." loading="lazy" decoding="async">
+<source media="(min-width: 1024px)" type="image/webp" srcset="/images/candidature/candidature.webp">
+<img src="${PLACEHOLDER_GIF}" width="960" height="600" alt="Un ordinateur portable, un téléphone et un carnet posés sur un lit, avec un plaid rose et une tasse de thé." loading="lazy" decoding="async">
 </picture>`,
-    placeholder: { label: "Photo d'ambiance · candidature", todo: '[À COMPLÉTER : photo ambiance-bureau.avif et .webp]', icon: 'image' },
+    placeholder: { label: "Photo d'ambiance · candidature", todo: '[À COMPLÉTER : photo candidature/candidature.webp]', icon: 'image' },
   },
 };
 

@@ -451,7 +451,6 @@ mark.todo {
   .head--tight { margin-bottom: 28px; }
   .reassure { display: flex; flex-direction: column; gap: 14px; }
   .apply__media { display: block; aspect-ratio: 480 / 300; max-width: 480px; margin-top: 36px; }
-  .apply__media img { object-position: 50% 28%; }
 }
 
 /* Formulaire ---------------------------------------------------------------------------------- */
