@@ -26,6 +26,7 @@ Sans `FORM_ENDPOINT`, le formulaire tourne en **mode démonstration** : il valid
    | `ambiance-bureau.avif` + `.webp` | 960 × 600 | 60 Ko |
 
    Conversion possible avec `cwebp -q 78` et `avifenc -q 60`. Le fond du hero utilise les 9 photos de `src/images/film/` (`film-1` à `film-9`, en 400 × 500 et 720 × 900, .avif et .webp) : 3 colonnes de 3 (1-4-7, 2-5-8, 3-6-9), décoratives (`alt` vide).
+   Photos des cartes « Ce que nous faisons » (`src/images/cartes/`, 640 × 280, WebP) : Unsplash, licence gratuite, usage commercial autorisé, sans attribution obligatoire. Messages : Chidera Faustina Okeke (`SrgMu4Fvk7E`). Stratégie : afffect (`MyQuDbteFsg`). Suivi : Vitaly Gariev (`nSj0hdQUrW0`). Démarches : Kelly Sikkema (`0oZpRxG5Hkk`). Les identifiants se retrouvent sur `unsplash.com/photos/<identifiant>`.
 3. **Variables Netlify** (Site configuration > Environment variables) : `META_PIXEL_ID` et `FORM_ENDPOINT`. En local : copier `.env.example` en `.env`.
 
 ## Mise en ligne sur Netlify
