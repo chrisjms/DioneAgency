@@ -276,6 +276,7 @@ mark.todo {
 .hero__content .eyebrow, .hero__content .h1, .hero__content .lead, .hero__note { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45); }
 .hero__cta { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 4px; }
 .hero__note { font: var(--text-small); color: var(--color-on-ink); text-align: center; }
+.hero__note span { white-space: nowrap; } /* sur petit écran, retour à la ligne seulement entre deux engagements */
 
 /* Perforations de pellicule sous le hero */
 .perfs {
