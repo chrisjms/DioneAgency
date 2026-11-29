@@ -19,7 +19,7 @@ Sans `FORM_ENDPOINT`, le formulaire tourne en **mode démonstration** : il valid
 1. **`src/infos.json`** : toutes les valeurs `[À COMPLÉTER …]`. Pas de SIRET pour l'instant : une fois l'entreprise créée, ajouter le SIRET et le statut juridique dans `infos.json` et dans les mentions légales, la politique de confidentialité et le pied de page. Pour `temps_minimum`, `repartition_revenus` et `duree_contrat`, mets `""` si tu n'as rien à préciser : le texte par défaut s'affiche alors seul. Passe `note_merci_validee` et `politique_validee` à `true` une fois les textes validés (politique relue par ton avocat).
 2. **Photos dans `src/images/`** : toutes en place. Le portrait `christopher.avif` + `.webp` (880 × 1080, 80 Ko max) se remplace en gardant les mêmes noms ; conversion possible avec `cwebp -q 78` et `avifenc -q 60`. Le fond du hero utilise les 12 photos de `src/images/film/` (`film-1` à `film-12`, en 400 × 500 et 720 × 900, .avif et .webp) : 3 colonnes de 4 (1-4-7-10, 2-5-8-11, 3-6-9-12), décoratives (`alt` vide). Photos 1 à 7 et 9 générées par IA ; 8, 10, 11 et 12 viennent d'Unsplash : Valentin (`dVUSUGotack`), Benjamin Wedemeyer (`6LKqQQ_4Z78`), Vladimir Yelizarov (`9Y7dd2_5C7g`), Jeremy Bishop (`vS3m3yf_mjw`).
    Photos des cartes « Ce que nous faisons » (`src/images/cartes/`, 640 × 280, WebP) : Unsplash, licence gratuite, usage commercial autorisé, sans attribution obligatoire. Montage : Andri Aeschlimann (`2toXsQuUg3k`). Messages : Chidera Faustina Okeke (`SrgMu4Fvk7E`). Stratégie : Georgia de Lotz (`ineUmy58A8w`). Suivi : Debby Hudson (`L29ymwjVvE4`). Démarches : Kelly Sikkema (`0oZpRxG5Hkk`). Photo de la section Candidature (`src/images/candidature/`, 960 × 600) : Gabrielle Henderson (`UNK3sUhp0s8`). Les identifiants se retrouvent sur `unsplash.com/photos/<identifiant>`.
-3. **Variables Netlify** (Site configuration > Environment variables) : `META_PIXEL_ID` et `FORM_ENDPOINT`. En local : copier `.env.example` en `.env`.
+3. **Variables Netlify** (Site configuration > Environment variables) : `FORM_ENDPOINT` (obligatoire) et `META_PIXEL_ID` (facultatif). En local : copier `.env.example` en `.env`.
 
 ## Mise en ligne sur Netlify
 
@@ -30,18 +30,20 @@ Sans `FORM_ENDPOINT`, le formulaire tourne en **mode démonstration** : il valid
 
 ## Formulaire → Google Sheets
 
-Script prêt dans `apps-script/Code.gs`, instructions en tête du fichier. Il refait toute la validation, refuse les moins de 18 ans, neutralise les formules, limite à 30 envois par heure, ignore le piège à robots, horodate côté serveur et supprime chaque semaine les candidatures **non retenues de plus de 6 mois**. Pour garder une candidature, coche la colonne `retenue`.
+Script prêt dans `apps-script/Code.gs`, instructions en tête du fichier. Il refait toute la validation, refuse les moins de 18 ans, enregistre chaque valeur en texte brut (pas de formule, de date ni de nombre interprétés par Sheets), limite à 30 envois par heure, ignore le piège à robots, horodate côté serveur à l'heure de Paris et supprime chaque semaine les candidatures **non retenues de plus de 6 mois**. Pour garder une candidature, coche la colonne `retenue`.
 
 Le Google Sheet ne doit être partagé avec personne, et le compte Google doit avoir la validation en deux étapes.
 
 ## Pixel Meta
+
+- Facultatif : sans `META_PIXEL_ID`, ni le pixel, ni le bandeau cookies, ni les liens « Gérer mes cookies » ne sont publiés, et la politique de confidentialité indique que le site n'utilise ni cookie ni mesure publicitaire.
 
 - Chargé uniquement après « Tout accepter » ; `PageView` à ce moment-là, `Lead` une seule fois sur `/merci` après un envoi réussi.
 - Dans le Gestionnaire d'événements Meta, **désactiver la correspondance avancée automatique et la configuration automatique des événements** pour ce pixel : sinon Meta peut lire les champs du formulaire. Le code appelle déjà `fbq('set', 'autoConfig', false, …)`.
 
 ## Contrôle avant mise en ligne
 
-`build:strict` refuse la publication si le HTML contient `[À `, `[DÉLAI]`, `[NOM`, `<mark`, `{prenom}` ou `{canal}`, ou si `META_PIXEL_ID` / `FORM_ENDPOINT` manquent ou sont mal formés.
+`build:strict` refuse la publication si le HTML contient `[À `, `[DÉLAI]`, `[NOM`, `<mark`, `{prenom}` ou `{canal}`, si `FORM_ENDPOINT` manque, ou si `FORM_ENDPOINT` / `META_PIXEL_ID` sont mal formés.
 
 ## Organisation
 

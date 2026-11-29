@@ -1,6 +1,6 @@
 // Construit le site statique dans dist/.
 //   node scripts/build.mjs            aperçu : les repères [À COMPLÉTER …] sont masqués sur le site et listés ici
-//   node scripts/build.mjs --strict   mise en ligne : échoue s'il reste un repère ou une variable manquante
+//   node scripts/build.mjs --strict   mise en ligne : échoue s'il reste un repère ou si FORM_ENDPOINT manque (META_PIXEL_ID est facultatif)
 // Aucune dépendance : Node 20 ou plus.
 
 import { createHash } from 'node:crypto';
@@ -37,7 +37,6 @@ if (ENV.pixel && !/^\d{10,20}$/.test(ENV.pixel)) problems.push(`META_PIXEL_ID in
 if (ENV.endpoint && !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(ENV.endpoint)) {
   problems.push(`FORM_ENDPOINT invalide : « ${ENV.endpoint} » (attendu : https://script.google.com/macros/s/…/exec).`);
 }
-if (STRICT && !ENV.pixel) problems.push('META_PIXEL_ID manquant.');
 if (STRICT && !ENV.endpoint) problems.push('FORM_ENDPOINT manquant.');
 
 // ---------------------------------------------------------------------------
@@ -310,6 +309,7 @@ if (todos.length) {
   for (const t of todos) log('  - ' + t);
 }
 if (!ENV.endpoint && !STRICT) console.warn('\n! FORM_ENDPOINT absent : le formulaire fonctionne en mode démonstration (aucun envoi).');
+if (!ENV.pixel) console.warn('\n! META_PIXEL_ID absent : pixel Meta, bandeau cookies et liens « Gérer mes cookies » désactivés.');
 if (STRICT && (problems.length || todos.length)) {
   console.error('\nMise en ligne bloquée. Corrige les points ci-dessus (src/infos.json, src/images/, variables Netlify).\n');
   process.exit(1);

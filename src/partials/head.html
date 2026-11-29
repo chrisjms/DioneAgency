@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/fraunces-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{asset:/assets/css/main.css}}">
-<meta name="dione-pixel" content="{{pixel}}">
+{{#pixel}}<meta name="dione-pixel" content="{{pixel}}">
 <script src="{{asset:/assets/js/consent.js}}" defer></script>
-{{raw:scripts_html}}
+{{/pixel}}{{raw:scripts_html}}
 </head>
