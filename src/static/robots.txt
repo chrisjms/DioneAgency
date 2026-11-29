@@ -1,2 +1,4 @@
+# Site non indexé : chaque page porte « noindex, nofollow » (balise et en-tête X-Robots-Tag).
+# Pas de Disallow, sinon les moteurs ne liraient pas cette consigne.
 User-agent: *
-Disallow: /merci
+Allow: /

@@ -27,6 +27,7 @@ Sans `FORM_ENDPOINT`, le formulaire tourne en **mode démonstration** : il valid
 2. Netlify lit `netlify.toml` : build strict en production, build tolérant pour les aperçus de branche.
 3. Domaine : `dioneagency.fr` en principal, `www` redirigé. HTTPS activé par Netlify.
 4. En-têtes de sécurité (CSP comprise) dans `netlify.toml`. La CSP autorise uniquement le site, Google Apps Script et Meta.
+5. Site volontairement non indexé : `noindex, nofollow` dans la balise `robots` de chaque page (bloc `<!--page {…}-->`) et dans l'en-tête `X-Robots-Tag`. `robots.txt` ne bloque rien, pour que les moteurs lisent bien cette consigne.
 
 ## Formulaire → Google Sheets
 
