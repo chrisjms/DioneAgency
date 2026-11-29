@@ -13,7 +13,7 @@
 <h1 class="h1">Mentions légales</h1>
 
 <h2>Éditeur du site</h2>
-<p>{{#editeur.nom}}{{editeur.nom}}<br>{{/editeur.nom}}{{^editeur.nom}}Dione Agency<br>{{/editeur.nom}}{{#editeur.adresse}}Adresse : {{editeur.adresse}}<br>{{/editeur.adresse}}Contact : <a href="mailto:{{email}}">{{email}}</a></p>
+<p>{{#editeur.nom}}{{editeur.nom}}<br>{{/editeur.nom}}{{^editeur.nom}}Dione Agency<br>{{/editeur.nom}}{{#editeur.adresse}}Adresse : {{editeur.adresse}}<br>{{/editeur.adresse}}{{#editeur.telephone}}Téléphone : {{editeur.telephone}}<br>{{/editeur.telephone}}Contact : <a href="mailto:{{email}}">{{email}}</a></p>
 
 <h2>Directeur de la publication</h2>
 <p>{{fondateur}}</p>
@@ -22,10 +22,10 @@
 <p>{{hebergeur}}<br>Site : netlify.com</p>
 
 <h2>Propriété intellectuelle</h2>
-<p>Les textes, la mise en page et les éléments graphiques de ce site appartiennent à Dione Agency. Toute reproduction sans autorisation écrite est interdite.</p>
+<p>Les textes, la mise en page et les éléments graphiques de ce site appartiennent à {{#editeur.nom}}{{editeur.nom}} (Dione Agency){{/editeur.nom}}{{^editeur.nom}}Dione Agency{{/editeur.nom}}, à l'exception de certaines photos utilisées sous licence Unsplash, qui restent la propriété de leurs auteurs. Toute reproduction sans autorisation écrite est interdite.</p>
 
-<h2>Données personnelles et cookies</h2>
-<p>Le traitement des informations transmises par le formulaire de candidature et l'utilisation des cookies sont décrits dans la <a href="/politique-de-confidentialite">politique de confidentialité</a>.</p>
+<h2>Données personnelles{{#pixel}} et cookies{{/pixel}}</h2>
+<p>Le traitement des informations transmises par le formulaire de candidature {{#pixel}}et l'utilisation des cookies sont décrits{{/pixel}}{{^pixel}}est décrit{{/pixel}} dans la <a href="/politique-de-confidentialite">politique de confidentialité</a>.</p>
 
 <h2>Public</h2>
 <p>Ce site est réservé aux personnes majeures.</p>
