@@ -17,13 +17,7 @@ Sans `FORM_ENDPOINT`, le formulaire tourne en **mode démonstration** : il valid
 ## Ce qu'il reste à fournir
 
 1. **`src/infos.json`** : toutes les valeurs `[À COMPLÉTER …]` (nom, SIRET, éditeur, conditions de sortie, paiement, comptes officiels, etc.). Pour `temps_minimum`, `repartition_revenus` et `duree_contrat`, mets `""` si tu n'as rien à préciser : le texte par défaut s'affiche alors seul. Passe `note_merci_validee` et `politique_validee` à `true` une fois les textes validés (politique relue par ton avocat).
-2. **Photos dans `src/images/`**, noms exacts. Le site affiche un emplacement provisoire tant qu'un fichier manque.
-
-   | Fichier | Dimensions | Poids max |
-   |---|---|---|
-   | `christopher.avif` + `.webp` | 880 × 1080 | 80 Ko |
-
-   Conversion possible avec `cwebp -q 78` et `avifenc -q 60`. Le fond du hero utilise les 12 photos de `src/images/film/` (`film-1` à `film-12`, en 400 × 500 et 720 × 900, .avif et .webp) : 3 colonnes de 4 (1-4-7-10, 2-5-8-11, 3-6-9-12), décoratives (`alt` vide). Photos 1 à 7 et 9 générées par IA ; 8, 10, 11 et 12 viennent d'Unsplash : Valentin (`dVUSUGotack`), Benjamin Wedemeyer (`6LKqQQ_4Z78`), Vladimir Yelizarov (`9Y7dd2_5C7g`), Jeremy Bishop (`vS3m3yf_mjw`).
+2. **Photos dans `src/images/`** : toutes en place. Le portrait `christopher.avif` + `.webp` (880 × 1080, 80 Ko max) se remplace en gardant les mêmes noms ; conversion possible avec `cwebp -q 78` et `avifenc -q 60`. Le fond du hero utilise les 12 photos de `src/images/film/` (`film-1` à `film-12`, en 400 × 500 et 720 × 900, .avif et .webp) : 3 colonnes de 4 (1-4-7-10, 2-5-8-11, 3-6-9-12), décoratives (`alt` vide). Photos 1 à 7 et 9 générées par IA ; 8, 10, 11 et 12 viennent d'Unsplash : Valentin (`dVUSUGotack`), Benjamin Wedemeyer (`6LKqQQ_4Z78`), Vladimir Yelizarov (`9Y7dd2_5C7g`), Jeremy Bishop (`vS3m3yf_mjw`).
    Photos des cartes « Ce que nous faisons » (`src/images/cartes/`, 640 × 280, WebP) : Unsplash, licence gratuite, usage commercial autorisé, sans attribution obligatoire. Montage : Andri Aeschlimann (`2toXsQuUg3k`). Messages : Chidera Faustina Okeke (`SrgMu4Fvk7E`). Stratégie : Georgia de Lotz (`ineUmy58A8w`). Suivi : Debby Hudson (`L29ymwjVvE4`). Démarches : Kelly Sikkema (`0oZpRxG5Hkk`). Photo de la section Candidature (`src/images/candidature/`, 960 × 600) : Gabrielle Henderson (`UNK3sUhp0s8`). Les identifiants se retrouvent sur `unsplash.com/photos/<identifiant>`.
 3. **Variables Netlify** (Site configuration > Environment variables) : `META_PIXEL_ID` et `FORM_ENDPOINT`. En local : copier `.env.example` en `.env`.
 

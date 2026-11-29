@@ -358,7 +358,7 @@ mark.todo {
 /* Mobile et tablette : portrait rond au-dessus du texte */
 @media (max-width: 1023.98px) {
   .about__media { width: 140px; height: 140px; aspect-ratio: 1; border-radius: 50%; margin-bottom: 24px; }
-  .about__media img { object-position: 50% 25%; }
+  .about__media img { object-position: 50% 25%; transform: scale(1.6); transform-origin: 17.6% 7%; }
   .about__media .ph { padding: 12px; }
   .about__media .ph__label { display: none; }
 }
