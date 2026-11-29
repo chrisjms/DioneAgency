@@ -55,6 +55,9 @@ function doPost(e) {
       });
       ligne.push(false); // retenue
       feuille.appendRow(ligne);
+      // Case à cocher posée ligne par ligne : des cases vides préremplies sur toute la colonne
+      // compteraient comme du contenu et feraient écrire les candidatures après la ligne 1000.
+      feuille.getRange(feuille.getLastRow(), COLONNES.length + 1).insertCheckboxes();
     } finally {
       verrou.releaseLock();
     }
@@ -132,7 +135,6 @@ function feuilleCandidatures() {
     feuille.setFrozenRows(1);
     feuille.getRange('A:A').setNumberFormat('dd/mm/yyyy hh:mm:ss');
     feuille.getRange(1, 1, 1, COLONNES.length + 1).setFontWeight('bold');
-    feuille.getRange(2, COLONNES.length + 1, feuille.getMaxRows() - 1, 1).insertCheckboxes();
   }
   return feuille;
 }
