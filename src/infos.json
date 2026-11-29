@@ -1,9 +1,8 @@
 {
   "_aide": "Remplace chaque valeur entre crochets [À COMPLÉTER …]. Tant qu'il en reste une, la mise en ligne (npm run build:strict, lancé par Netlify en production) échoue. Pour les trois champs marqués « sinon chaîne vide », mets \"\" si tu n'as rien à préciser.",
 
-  "fondateur_nom": "",
+  "fondateur_nom": "James",
   "fondateur_parcours": "Ingénieur logiciel de 27 ans, j'aime l'univers de la création de contenu sur les réseaux sociaux. Mon rôle : t'aider à organiser ton activité, gérer les messages et suivre tes résultats, sans jamais décider à ta place de ce que tu publies.",
-  "siret": "[À COMPLÉTER : SIRET]",
   "email": "contact@dioneagency.fr",
   "delai_reponse": "24 h",
 
@@ -17,11 +16,10 @@
   "whatsapp_officiel": "[À COMPLÉTER : numéro WhatsApp officiel]",
 
   "editeur": {
-    "nom": "[À COMPLÉTER : nom ou raison sociale]",
-    "statut": "[À COMPLÉTER : statut juridique, ex. entrepreneur individuel]",
-    "adresse": "[À COMPLÉTER : adresse du siège]"
+    "nom": "Christopher James",
+    "adresse": "88 allées Jean Jaurès, 31000 Toulouse"
   },
-  "hebergeur": "Netlify, Inc., [À COMPLÉTER : adresse postale de Netlify, à reprendre sur netlify.com], États-Unis",
+  "hebergeur": "Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, États-Unis",
 
   "conservation": "6 mois",
   "version_consentement": "2026-11",
