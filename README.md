@@ -19,7 +19,7 @@ Sans `FORM_ENDPOINT`, le formulaire tourne en **mode démonstration** : il valid
 1. **`src/infos.json`** : toutes les valeurs `[À COMPLÉTER …]`. Pas de SIRET pour l'instant : une fois l'entreprise créée, ajouter le SIRET et le statut juridique dans `infos.json` et dans les mentions légales, la politique de confidentialité et le pied de page. Pour `temps_minimum`, `repartition_revenus` et `duree_contrat`, mets `""` si tu n'as rien à préciser : le texte par défaut s'affiche alors seul. Passe `note_merci_validee` et `politique_validee` à `true` une fois les textes validés (politique relue par ton avocat).
 2. **Photos dans `src/images/`** : toutes en place. Le portrait `christopher.avif` + `.webp` (880 × 1080, 80 Ko max) se remplace en gardant les mêmes noms ; conversion possible avec `cwebp -q 78` et `avifenc -q 60`. Le fond du hero utilise les 12 photos de `src/images/film/` (`film-1` à `film-12`, en 400 × 500 et 720 × 900, .avif et .webp) : 3 colonnes de 4 (1-4-7-10, 2-5-8-11, 3-6-9-12), décoratives (`alt` vide). Photos 1 à 7 et 9 générées par IA ; 8, 10, 11 et 12 viennent d'Unsplash : Valentin (`dVUSUGotack`), Benjamin Wedemeyer (`6LKqQQ_4Z78`), Vladimir Yelizarov (`9Y7dd2_5C7g`), Jeremy Bishop (`vS3m3yf_mjw`).
    Photos des cartes « Ce que nous faisons » (`src/images/cartes/`, 640 × 280, WebP) : Unsplash, licence gratuite, usage commercial autorisé, sans attribution obligatoire. Montage : Andri Aeschlimann (`2toXsQuUg3k`). Messages : Chidera Faustina Okeke (`SrgMu4Fvk7E`). Stratégie : Georgia de Lotz (`ineUmy58A8w`). Suivi : Debby Hudson (`L29ymwjVvE4`). Démarches : Kelly Sikkema (`0oZpRxG5Hkk`). Photo de la section Candidature (`src/images/candidature/`, 960 × 600) : Gabrielle Henderson (`UNK3sUhp0s8`). Les identifiants se retrouvent sur `unsplash.com/photos/<identifiant>`.
-3. **Variables Netlify** (Site configuration > Environment variables) : `FORM_ENDPOINT` (obligatoire) et `META_PIXEL_ID` (facultatif). En local : copier `.env.example` en `.env`.
+3. **Variables Netlify** (Site configuration > Environment variables) : `FORM_ENDPOINT` (obligatoire), `META_PIXEL_ID` (facultatif) et `INDEXATION` (`true` au lancement, voir plus bas). En local : copier `.env.example` en `.env`.
 
 ## Mise en ligne sur Netlify
 
@@ -27,7 +27,7 @@ Sans `FORM_ENDPOINT`, le formulaire tourne en **mode démonstration** : il valid
 2. Netlify lit `netlify.toml` : build strict en production, build tolérant pour les aperçus de branche.
 3. Domaine : `dioneagency.fr` en principal, `www` redirigé. HTTPS activé par Netlify.
 4. En-têtes de sécurité (CSP comprise) dans `netlify.toml`. La CSP autorise uniquement le site, Google Apps Script et Meta.
-5. Site volontairement non indexé : `noindex, nofollow` dans la balise `robots` de chaque page (bloc `<!--page {…}-->`) et dans l'en-tête `X-Robots-Tag`. `robots.txt` ne bloque rien, pour que les moteurs lisent bien cette consigne.
+5. Indexation pilotée par la variable `INDEXATION`. Vide (par défaut) : toutes les pages en `noindex, nofollow`, balise `robots` et en-tête `X-Robots-Tag` (fichier `dist/_headers` généré par le build). Au lancement : `INDEXATION=true` dans Netlify puis redéployer ; chaque page reprend alors la valeur `robots` de son bloc `<!--page {…}-->` (`/merci` et la 404 restent en `noindex`). `robots.txt` ne bloque rien, pour que les moteurs lisent bien la consigne.
 
 ## Formulaire → Google Sheets
 

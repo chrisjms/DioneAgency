@@ -19,7 +19,7 @@
     X-Frame-Options = "DENY"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
     Strict-Transport-Security = "max-age=31536000"
-    X-Robots-Tag = "noindex, nofollow"
+    # X-Robots-Tag : généré par le build dans dist/_headers selon la variable INDEXATION.
 
 [[headers]]
   for = "/assets/*"

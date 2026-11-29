@@ -1,4 +1,4 @@
-# Site non indexé : chaque page porte « noindex, nofollow » (balise et en-tête X-Robots-Tag).
-# Pas de Disallow, sinon les moteurs ne liraient pas cette consigne.
+# L'indexation se règle avec la variable Netlify INDEXATION (balise robots + en-tête X-Robots-Tag).
+# Pas de Disallow : les moteurs doivent pouvoir lire la consigne noindex.
 User-agent: *
 Allow: /

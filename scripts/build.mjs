@@ -30,6 +30,8 @@ loadDotEnv();
 const ENV = {
   pixel: (process.env.META_PIXEL_ID || '').trim(),
   endpoint: (process.env.FORM_ENDPOINT || '').trim(),
+  // Tant que INDEXATION n'est pas à true, toutes les pages sont en noindex, nofollow.
+  indexation: /^(1|true|oui|yes)$/i.test((process.env.INDEXATION || '').trim()),
 };
 
 const problems = [];
@@ -266,6 +268,7 @@ for (const f of pageFiles) {
   const ctx = {
     ...baseCtx,
     ...meta,
+    robots: ENV.indexation ? meta.robots : 'noindex, nofollow',
     base: meta.route === '/' ? '' : '/',
     scripts_html: (meta.scripts || []).map((s) => `<script src="${assetMap['/assets/js/' + SCRIPTS[s]]}" defer></script>`).join('\n'),
   };
@@ -274,6 +277,11 @@ for (const f of pageFiles) {
   await fs.mkdir(path.dirname(path.join(DIST, out)), { recursive: true });
   await fs.writeFile(path.join(DIST, out), html);
 }
+
+// En-tête X-Robots-Tag (fichier _headers lu par Netlify), aligné sur la balise robots.
+await fs.writeFile(path.join(DIST, '_headers'), ENV.indexation
+  ? '/merci\n  X-Robots-Tag: noindex\n/merci/*\n  X-Robots-Tag: noindex\n/404.html\n  X-Robots-Tag: noindex\n'
+  : '/*\n  X-Robots-Tag: noindex, nofollow\n');
 
 // ---------------------------------------------------------------------------
 // Contrôle avant mise en ligne
@@ -309,6 +317,7 @@ if (todos.length) {
   for (const t of todos) log('  - ' + t);
 }
 if (!ENV.endpoint && !STRICT) console.warn('\n! FORM_ENDPOINT absent : le formulaire fonctionne en mode démonstration (aucun envoi).');
+if (!ENV.indexation) console.warn('\n! INDEXATION absente : toutes les pages en noindex, nofollow (balise et en-tête). Mettre INDEXATION=true au lancement.');
 if (!ENV.pixel) console.warn('\n! META_PIXEL_ID absent : pixel Meta, bandeau cookies et liens « Gérer mes cookies » désactivés.');
 if (STRICT && (problems.length || todos.length)) {
   console.error('\nMise en ligne bloquée. Corrige les points ci-dessus (src/infos.json, src/images/, variables Netlify).\n');
