@@ -547,6 +547,14 @@ select.input {
 .footer-editor { padding-top: 24px; border-top: 1px solid rgba(217, 207, 194, 0.2); font-size: 14px; }
 .footer-editor__title { font-weight: 600; color: var(--color-white); margin-bottom: 8px; }
 .footer-copy { font-size: 14px; }
+@media (max-width: 1023.98px) {
+  /* Mobile et tablette : pied de page resserré, liens côte à côte */
+  .site-footer { padding-block: 36px calc(32px + env(safe-area-inset-bottom)); }
+  .footer-grid { gap: 20px; }
+  .footer-brand { gap: 12px; }
+  .footer-links { flex-direction: row; flex-wrap: wrap; column-gap: 22px; font-size: 14px; }
+  .footer-editor { padding-top: 20px; }
+}
 @media (min-width: 1024px) {
   .site-footer { padding-block: 64px; }
   .footer-grid { grid-template-columns: 1.3fr 1fr 1.1fr; gap: 48px; }
