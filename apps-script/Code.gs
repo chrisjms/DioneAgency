@@ -102,10 +102,12 @@ function listeValide(valeur, autorises, videAccepte) {
   return valeur.split(',').every(function (v) { return autorises.indexOf(v) >= 0; });
 }
 
-// Une valeur qui commence par = + - @ serait interprétée comme une formule par Sheets.
+// Sheets interprète ce qu'on lui écrit comme une saisie au clavier : « =… » devient une formule,
+// « 2026-11 » une date, « +33… » un nombre, « true » un booléen. L'apostrophe initiale (invisible
+// dans la cellule) force le texte tel quel.
 function neutraliser(v) {
   v = v == null ? '' : String(v);
-  return /^[=+\-@]/.test(v) ? "'" + v : v;
+  return v === '' ? '' : "'" + v;
 }
 
 function quotaDisponible() {
@@ -128,6 +130,7 @@ function feuilleCandidatures() {
     feuille = classeur.insertSheet(ONGLET);
     feuille.appendRow(COLONNES.concat([COLONNE_RETENUE]));
     feuille.setFrozenRows(1);
+    feuille.getRange('A:A').setNumberFormat('dd/mm/yyyy hh:mm:ss');
     feuille.getRange(1, 1, 1, COLONNES.length + 1).setFontWeight('bold');
     feuille.getRange(2, COLONNES.length + 1, feuille.getMaxRows() - 1, 1).insertCheckboxes();
   }
@@ -154,6 +157,7 @@ function purgerAnciennes() {
 
 /** À exécuter une fois à la main. */
 function installer() {
+  SpreadsheetApp.getActiveSpreadsheet().setSpreadsheetTimeZone('Europe/Paris'); // horodatage à l'heure française
   feuilleCandidatures();
   ScriptApp.getProjectTriggers().forEach(function (t) {
     if (t.getHandlerFunction() === 'purgerAnciennes') ScriptApp.deleteTrigger(t);
