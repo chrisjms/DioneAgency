@@ -389,12 +389,12 @@ mark.todo {
 .guarantees.is-accordion .guarantee > .icon { margin-top: 10px; }
 .guarantees.is-accordion .guarantee div { flex: 1; min-width: 0; gap: 0; }
 .guarantees.is-accordion .guarantee p { padding: 2px 32px 12px 0; }
-.guarantee__toggle {
+.acc-toggle {
   display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px;
   padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer;
 }
-.guarantee__toggle .icon { flex: none; width: 20px; height: 20px; color: var(--color-ink); stroke-width: 1.75; transition: transform var(--duration) var(--ease); }
-.guarantee.is-open .guarantee__toggle .icon { transform: rotate(180deg); }
+.acc-toggle .icon { flex: none; width: 20px; height: 20px; color: var(--color-ink); stroke-width: 1.75; transition: transform var(--duration) var(--ease); }
+.is-open .acc-toggle .icon { transform: rotate(180deg); }
 .conds { display: grid; gap: 14px; }
 .cond {
   display: flex; flex-direction: column; gap: 8px; padding: 22px;
@@ -403,6 +403,10 @@ mark.todo {
 .cond dt { font: 600 17px/1.35 var(--font-sans); color: var(--color-ink); }
 .cond dd { color: var(--color-ink); }
 .cond .cond__todo, .cond .cond__sub { font: var(--text-small); color: var(--color-muted); }
+/* Mobile : accordéon (classe posée par landing.js) */
+.conds.is-accordion { gap: 10px; }
+.conds.is-accordion .cond { gap: 0; padding: 4px 18px; }
+.conds.is-accordion .cond dd { padding: 2px 32px 14px 0; }
 @media (min-width: 768px) {
   .engage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
   .engage__title { margin-bottom: 18px; }
