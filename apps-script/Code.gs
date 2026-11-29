@@ -11,6 +11,7 @@
  *  Après toute modification de ce fichier : Déployer > Gérer les déploiements > Modifier > Nouvelle version.
  */
 
+var VERSION_SCRIPT = '2026-11-29.3'; // visible en ouvrant l'URL /exec dans un navigateur
 var ONGLET = 'Candidatures';
 var COLONNES = [
   'soumis_le', 'prenom', 'canal', 'instagram', 'whatsapp', 'majeure', 'pays', 'ville', 'age',
@@ -33,6 +34,11 @@ var LONGUEUR_MAX = {
   utm_source: 100, utm_medium: 100, utm_campaign: 100, utm_content: 100
 };
 
+// Ouvrir l'URL /exec dans un navigateur affiche la version déployée (aucune donnée exposée).
+function doGet() {
+  return repondre({ ok: true, version: VERSION_SCRIPT });
+}
+
 function doPost(e) {
   try {
     var p = (e && e.parameter) || {};
@@ -54,10 +60,10 @@ function doPost(e) {
         return neutraliser(d[k]);
       });
       ligne.push(false); // retenue
-      feuille.appendRow(ligne);
-      // Case à cocher posée ligne par ligne : des cases vides préremplies sur toute la colonne
-      // compteraient comme du contenu et feraient écrire les candidatures après la ligne 1000.
-      feuille.getRange(feuille.getLastRow(), COLONNES.length + 1).insertCheckboxes();
+      var n = prochaineLigne(feuille);
+      if (n > feuille.getMaxRows()) feuille.insertRowsAfter(feuille.getMaxRows(), n - feuille.getMaxRows());
+      feuille.getRange(n, 1, 1, ligne.length).setValues([ligne]);
+      feuille.getRange(n, COLONNES.length + 1).insertCheckboxes();
     } finally {
       verrou.releaseLock();
     }
@@ -120,6 +126,38 @@ function quotaDisponible() {
   if (n >= LIMITE_PAR_HEURE) return false;
   cache.put(cle, String(n + 1), 3600);
   return true;
+}
+
+// Première ligne après la dernière candidature, repérée par la date en colonne A.
+// On n'utilise pas appendRow : des cases « retenue » vides compteraient comme du contenu
+// et pousseraient les candidatures après la ligne 1000.
+function prochaineLigne(feuille) {
+  var derniere = feuille.getLastRow();
+  if (derniere < 2) return 2;
+  var dates = feuille.getRange(2, 1, derniere - 1, 1).getValues();
+  for (var i = dates.length - 1; i >= 0; i--) {
+    if (dates[i][0] !== '' && dates[i][0] !== null) return i + 3;
+  }
+  return 2;
+}
+
+/** À exécuter une fois à la main si besoin : retire les cases « retenue » des lignes sans candidature. */
+function nettoyerCasesVides() {
+  var feuille = feuilleCandidatures();
+  var derniere = feuille.getLastRow();
+  if (derniere < 2) return;
+  var dates = feuille.getRange(2, 1, derniere - 1, 1).getValues();
+  var colonne = COLONNES.length + 1;
+  var debut = -1;
+  for (var i = 0; i <= dates.length; i++) {
+    var vide = i < dates.length && (dates[i][0] === '' || dates[i][0] === null);
+    if (vide && debut < 0) debut = i;
+    if (!vide && debut >= 0) {
+      feuille.getRange(debut + 2, colonne, i - debut, 1).clearDataValidations().clearContent();
+      debut = -1;
+    }
+  }
+  console.log('Cases vides retirées.');
 }
 
 function repondre(obj) {
