@@ -24,6 +24,6 @@
   "conservation": "6 mois",
   "version_consentement": "2026-11",
 
-  "note_merci_validee": false,
+  "note_merci_validee": true,
   "politique_validee": true
 }
