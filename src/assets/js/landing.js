@@ -9,7 +9,7 @@
     instagramVide: 'Indique ton @ Instagram pour que je puisse te répondre.',
     instagramFormat: 'Ton identifiant Instagram ne semble pas complet. Exemple\u00A0: @tonpseudo',
     whatsappVide: 'Indique ton numéro WhatsApp pour que je puisse te répondre.',
-    whatsappFormat: 'Vérifie ton numéro, avec l\'indicatif du pays. Exemple\u00A0: +33\u00A06\u00A012\u00A034\u00A056\u00A078',
+    whatsappFormat: 'Vérifie ton numéro. Exemple\u00A0: 06\u00A012\u00A034\u00A056\u00A078, ou +32\u00A0470\u00A012\u00A034\u00A056 hors de France.',
     majeure: 'Coche cette case pour confirmer que tu as 18 ans ou plus. Les candidatures sont réservées aux personnes majeures.',
     pays: 'Choisis ton pays dans la liste.',
     ageVide: 'Indique ton âge.',
@@ -49,8 +49,9 @@
     if (!/^\+?[0-9\s.\-()]+$/.test(t)) return { ok: false };
     var d = t.replace(/\D/g, '');
     if (t.charAt(0) !== '+') {
-      if (d.indexOf('00') === 0) d = d.slice(2);       // 0033… → +33…
-      else if (d.charAt(0) === '0') return { ok: false }; // 06… : numéro national sans indicatif
+      if (d.indexOf('00') === 0) d = d.slice(2);                        // 0033… → +33…
+      else if (/^0[1-9][0-9]{8}$/.test(d)) d = '33' + d.slice(1);      // 06 12 34 56 78 → +33 6 12 34 56 78
+      else if (d.charAt(0) === '0') return { ok: false };              // autre numéro national : indicatif requis
     }
     if (d.charAt(0) === '0' || d.length < 8 || d.length > 15) return { ok: false };
     return { ok: true, value: '+' + d };
