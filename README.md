@@ -38,6 +38,10 @@ Sans `FORM_ENDPOINT`, le formulaire tourne en **mode démonstration** : il valid
 - Formulaire : les valeurs envoyées restent en français (pays, situation…) ; seule la colonne `langue` (fr, en, es) indique la version du site. Hors version française, le numéro WhatsApp doit commencer par l'indicatif du pays.
 - Images de partage : `og.png`, `og-en.png`, `og-es.png` dans `src/static/`.
 
+## Logo
+
+Monogramme « D » et orbite (fichiers d'origine : `../logos-dione-complet.zip`). Le site utilise la version « petit », aux traits renforcés et sans étoile, conçue pour les petites tailles. Il est inséré en SVG dans la page, donc sans téléchargement en plus : `src/partials/logo-mark.html` pour l'en-tête (fond clair) et `logo-mark-inverse.html` pour le pied de page (fond sombre). À côté du monogramme, « Dione / Agency » est écrit sur deux lignes pour tenir sur mobile dès 320 px avec le sélecteur de langue. Favicon (`favicon.svg`, `favicon-32.png`) : version « petit » sur fond crème. Icône iPhone (`apple-touch-icon.png`) : version complète, avec l'étoile.
+
 ## Formulaire → Google Sheets
 
 Script prêt dans `apps-script/Code.gs`, instructions en tête du fichier. Il refait toute la validation, refuse les moins de 18 ans, enregistre chaque valeur en texte brut (pas de formule, de date ni de nombre interprétés par Sheets), limite à 30 envois par heure, ignore le piège à robots, horodate côté serveur à l'heure de Paris et supprime chaque semaine les candidatures **non retenues de plus de 6 mois**. Pour garder une candidature, coche la colonne `retenue`.
@@ -60,7 +64,7 @@ Le Google Sheet ne doit être partagé avec personne, et le compte Google doit a
 ```
 src/infos.json          toutes les informations à compléter
 src/pages/              une page par fichier ; bloc <!--page {…}--> en tête (titre, description, route)
-src/partials/           en-tête, footer, formulaire, bandeau cookies, texte de la politique
+src/partials/           en-tête, logo, footer, formulaire, bandeau cookies, texte de la politique
 src/assets/css/main.css tokens du design system + composants
 src/assets/js/          consent.js (cookies, pixel, Lead), landing.js (formulaire, bouton collant), merci.js
 src/icons/              icônes SVG du handoff, insérées en ligne

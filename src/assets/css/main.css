@@ -221,17 +221,22 @@ mark.todo {
 .site-header { background: var(--color-cream); border-bottom: 1px solid var(--color-line); }
 .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 70px; }
 .site-header__end { display: flex; align-items: center; gap: 16px; }
-.logo { display: inline-flex; align-items: baseline; gap: 6px; min-height: 44px; align-items: center; color: var(--color-ink); text-decoration: none; }
+.logo { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; flex: none; color: var(--color-ink); text-decoration: none; }
 .logo:hover { color: var(--color-ink); }
-.logo__name { font: 400 24px/1 var(--font-serif); letter-spacing: -0.01em; }
-.logo__sub { font: 600 11px/1 var(--font-sans); letter-spacing: 0.16em; text-transform: uppercase; margin-top: 6px; }
+/* Monogramme (version « petit » : traits renforcés pour les petites tailles) + nom sur deux lignes */
+.logo__mark { display: block; height: 34px; width: auto; aspect-ratio: 176 / 140; flex: none; }
+.logo__text { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.logo__name { font: 400 23px/0.9 var(--font-serif); letter-spacing: -0.01em; }
+.logo__sub { font: 600 9px/1 var(--font-sans); letter-spacing: 0.27em; text-transform: uppercase; margin-right: -0.27em; }
 .logo--inverse { color: var(--color-white); }
 .nav, .header-cta { display: none; }
 @media (min-width: 1024px) {
   .site-header { position: sticky; top: 0; z-index: 20; }
   .site-header__inner { min-height: 80px; }
-  .logo__name { font-size: 28px; }
-  .logo__sub { font-size: 12px; }
+  .logo { gap: 11px; }
+  .logo__mark { height: 40px; }
+  .logo__name { font-size: 27px; }
+  .logo__sub { font-size: 10.5px; }
   .nav { display: flex; gap: 32px; }
   .nav a { display: inline-flex; align-items: center; min-height: 44px; font: 500 16px/1 var(--font-sans); text-decoration: none; }
   .header-cta { display: inline-flex; min-height: 46px; padding: 0 24px; font-size: 16px; }
