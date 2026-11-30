@@ -1,4 +1,4 @@
-// Construit le site statique dans dist/.
+// Construit le site statique dans dist/, en français (/) et dans chaque langue de src/i18n/ (/en/, /es/).
 //   node scripts/build.mjs            aperçu : les repères [À COMPLÉTER …] sont masqués sur le site et listés ici
 //   node scripts/build.mjs --strict   mise en ligne : échoue s'il reste un repère ou si FORM_ENDPOINT manque (META_PIXEL_ID est facultatif)
 // Aucune dépendance : Node 20 ou plus.
@@ -65,25 +65,49 @@ const todoReport = [];
 })(infos, '');
 if (!infos.note_merci_validee) todoReport.push('infos.json · note_merci_validee : texte de la page merci à valider, puis passer à true');
 if (!infos.politique_validee) todoReport.push("infos.json · politique_validee : politique à faire relire par ton avocat, puis passer à true");
-const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// ---------------------------------------------------------------------------
+// Langues : src/i18n/<code>.json (le français d'abord). Pages traduites dans src/pages/<code>/,
+// partiels traduits dans src/partials/<code>/ (à défaut, le partiel français commun est utilisé).
+// ---------------------------------------------------------------------------
+const LANGS = ['fr', ...(await fs.readdir(path.join(SRC, 'i18n'))).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).filter((l) => l !== 'fr').sort()];
+const T = {};
+for (const l of LANGS) T[l] = JSON.parse(await fs.readFile(path.join(SRC, 'i18n', l + '.json'), 'utf8'));
 
-const FALLBACK_CONDITION = 'Précisée lors de notre échange, avant tout engagement, puis écrite dans le contrat.';
-function conditionHtml(value) {
-  // Repère non rempli ou chaîne vide : texte par défaut. Sinon : la valeur.
-  if (!filled(value)) return `<dd>${esc(FALLBACK_CONDITION)}</dd>`;
-  return `<dd>${esc(value)}</dd>`;
+// Textes de infos.json traduits dans « infos » de chaque fichier de langue. « _fr » garde le français
+// d'origine : si tu modifies le texte français, le build signale la traduction à mettre à jour.
+const TRADUITS = ['fondateur_parcours', 'delai_reponse', 'conditions_sortie', 'modalites_paiement', 'temps_minimum', 'repartition_revenus', 'duree_contrat', 'hebergeur', 'conservation'];
+const traductions = [];
+function infosFor(lang) {
+  if (lang === 'fr') return infos;
+  const tr = T[lang].infos || {};
+  const source = T[lang]._fr || {};
+  const out = { ...infos };
+  for (const k of TRADUITS) {
+    if (!filled(infos[k])) continue; // vide ou repère : identique dans toutes les langues
+    if (!filled(tr[k])) { traductions.push(`i18n/${lang}.json · infos.${k} : traduction manquante (texte français affiché)`); continue; }
+    if (source[k] !== infos[k]) traductions.push(`i18n/${lang}.json · infos.${k} : le texte français a changé, traduction à mettre à jour (puis recopier le français dans _fr.${k})`);
+    out[k] = tr[k];
+  }
+  return out;
 }
 
-const computed = {
-  fondateur: ['Christopher', String(infos.fondateur_nom || '').trim()].filter(Boolean).join(' '),
-  conditions_repartition_html: conditionHtml(infos.repartition_revenus),
-  // Durée et conditions de sortie réunies dans une seule carte (section Garanties et conditions)
-  conditions_duree_html: `<dd>${esc([
-    filled(infos.duree_contrat) ? infos.duree_contrat : FALLBACK_CONDITION,
-    filled(infos.conditions_sortie) ? infos.conditions_sortie : '',
-  ].filter(Boolean).join(' '))}</dd>`,
-  temps_minimum_html: infos.temps_minimum ? ` ${esc(infos.temps_minimum)}` : '',
-};
+const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const fondateur = ['Christopher', String(infos.fondateur_nom || '').trim()].filter(Boolean).join(' ');
+// Valeurs calculées pour une langue. Repère non rempli ou chaîne vide : texte par défaut (t.condition_defaut).
+function computedFor(inf, t) {
+  const condition = (value) => `<dd>${esc(filled(value) ? value : t.condition_defaut)}</dd>`;
+  return {
+    fondateur,
+    conditions_repartition_html: condition(inf.repartition_revenus),
+    // Durée et conditions de sortie réunies dans une seule carte (section Garanties et conditions)
+    conditions_duree_html: `<dd>${esc([
+      filled(inf.duree_contrat) ? inf.duree_contrat : t.condition_defaut,
+      filled(inf.conditions_sortie) ? inf.conditions_sortie : '',
+    ].filter(Boolean).join(' '))}</dd>`,
+    temps_minimum_html: inf.temps_minimum ? ` ${esc(inf.temps_minimum)}` : '',
+  };
+}
 
 // ---------------------------------------------------------------------------
 // Images : <picture> si les fichiers existent dans src/images, sinon emplacement provisoire
@@ -122,18 +146,18 @@ const IMAGES = {
   },
   portrait: {
     needs: ['christopher.avif', 'christopher.webp'],
-    html: () => `<picture>
+    html: (t) => `<picture>
 <source type="image/avif" srcset="/images/christopher.avif">
-<img src="/images/christopher.webp" width="880" height="1080" alt="${esc(computed.fondateur)}, fondateur de Dione Agency" loading="lazy" decoding="async">
+<img src="/images/christopher.webp" width="880" height="1080" alt="${esc(t.alt_portrait.replace('{fondateur}', fondateur))}" loading="lazy" decoding="async">
 </picture>`,
     placeholder: { label: 'Portrait de Christopher', todo: '[À COMPLÉTER : portrait christopher.avif et christopher.webp]', icon: 'personne' },
   },
   ambiance: {
     needs: ['candidature/candidature.webp'],
     // Photo Unsplash (Gabrielle Henderson). Sur mobile (encart masqué), l'<img> pointe vers un GIF vide : rien n'est téléchargé.
-    html: () => `<picture>
+    html: (t) => `<picture>
 <source media="(min-width: 1024px)" type="image/webp" srcset="/images/candidature/candidature.webp">
-<img src="${PLACEHOLDER_GIF}" width="960" height="600" alt="Un ordinateur portable, un téléphone et un carnet posés sur un lit, avec un plaid rose et une tasse de thé." loading="lazy" decoding="async">
+<img src="${PLACEHOLDER_GIF}" width="960" height="600" alt="${esc(t.alt_ambiance)}" loading="lazy" decoding="async">
 </picture>`,
     placeholder: { label: "Photo d'ambiance · candidature", todo: '[À COMPLÉTER : photo candidature/candidature.webp]', icon: 'image' },
   },
@@ -151,11 +175,13 @@ function icon(name, cls = '') {
     .replace('<svg ', `<svg class="icon${cls ? ' ' + cls : ''}" aria-hidden="true" focusable="false" `);
 }
 
-function image(key) {
+const imagesSignalees = new Set();
+function image(key, t) {
   const def = IMAGES[key];
   if (!def) throw new Error(`Image inconnue : ${key}`);
-  if (def.needs.every(has)) return def.html();
-  todoReport.push(`src/images · ${def.needs.filter((f) => !has(f)).join(', ')} manquant(s) (${key})`);
+  if (def.needs.every(has)) return def.html(t);
+  if (!imagesSignalees.has(key)) todoReport.push(`src/images · ${def.needs.filter((f) => !has(f)).join(', ')} manquant(s) (${key})`);
+  imagesSignalees.add(key);
   if (def.placeholder === false) return '';
   const p = def.placeholder;
   return `<div class="ph">${icon(p.icon, 'ph__icon')}<p class="ph__label">${esc(p.label)}</p></div>`;
@@ -164,9 +190,15 @@ function image(key) {
 // ---------------------------------------------------------------------------
 // Gabarits : {{clé}}, {{> partiel}}, {{icon:nom}}, {{img:clé}}, {{asset:/chemin}}, {{raw:clé}}
 // ---------------------------------------------------------------------------
+// partials.fr : src/partials/*.html (communs) ; partials.en, partials.es… : src/partials/<code>/*.html
 const partials = {};
-for (const f of await fs.readdir(path.join(SRC, 'partials'))) {
-  if (f.endsWith('.html')) partials[f.slice(0, -5)] = await fs.readFile(path.join(SRC, 'partials', f), 'utf8');
+for (const l of LANGS) {
+  partials[l] = {};
+  const dir = path.join(SRC, 'partials', ...(l === 'fr' ? [] : [l]));
+  if (!existsSync(dir)) continue;
+  for (const f of await fs.readdir(dir)) {
+    if (f.endsWith('.html')) partials[l][f.slice(0, -5)] = await fs.readFile(path.join(dir, f), 'utf8');
+  }
 }
 
 const assetMap = {};
@@ -186,11 +218,12 @@ function render(tpl, ctx, depth = 0) {
     if (/^[#^/]/.test(expr)) throw new Error(`Bloc conditionnel mal fermé : {{${expr}}}`);
     if (expr.startsWith('>')) {
       const name = expr.slice(1).trim();
-      if (!(name in partials)) throw new Error(`Partiel inconnu : ${name}`);
-      return render(partials[name], ctx, depth + 1);
+      const tpl = partials[ctx.lang][name] ?? partials.fr[name];
+      if (tpl === undefined) throw new Error(`Partiel inconnu : ${name}`);
+      return render(tpl, ctx, depth + 1);
     }
     if (expr.startsWith('icon:')) { const [, name, cls] = expr.split(':'); return icon(name, cls); }
-    if (expr.startsWith('img:')) return image(expr.slice(4));
+    if (expr.startsWith('img:')) return image(expr.slice(4), ctx.t);
     if (expr.startsWith('asset:')) {
       const p = expr.slice(6);
       if (!assetMap[p]) throw new Error(`Ressource inconnue : ${p}`);
@@ -209,12 +242,13 @@ function frenchSpaces(text) {
     .replace(/(\d) (h|%)(?=[\s.,)]|$)/g, '$1 $2');
 }
 
-// Dans le texte seulement (jamais dans les balises ni les attributs) : typographie, puis repères entourés d'un <mark> (sauf dans <title>).
-function postProcess(html) {
+// Dans le texte seulement (jamais dans les balises ni les attributs) : typographie française (pages fr),
+// puis repères entourés d'un <mark> (sauf dans <title>).
+function postProcess(html, lang) {
   let inTitle = false;
   return html.split(/(<[^>]*>)/).map((part, i) => {
     if (i % 2) { if (/^<title/i.test(part)) inTitle = true; if (/^<\/title/i.test(part)) inTitle = false; return part; }
-    const text = frenchSpaces(part);
+    const text = lang === 'fr' ? frenchSpaces(part) : part;
     if (inTitle) return text;
     return text.replace(/\[(?:À |DÉLAI|NOM)[^\]]*\]/g, (m) => `<mark class="todo">${m}</mark>`);
   }).join('');
@@ -251,36 +285,74 @@ await copyDir(path.join(SRC, 'assets', 'fonts'), path.join(DIST, 'assets', 'font
 await copyDir(IMG_DIR, path.join(DIST, 'images'));
 for (const rel of ['assets/css/main.css', 'assets/js/consent.js', 'assets/js/landing.js', 'assets/js/merci.js']) await hashed(rel);
 
-const baseCtx = {
-  ...infos, ...computed,
-  site_url: SITE_URL,
-  pixel: ENV.pixel,
-  endpoint: ENV.endpoint,
-};
-
 const SCRIPTS = { landing: 'landing.js', merci: 'merci.js' };
-const pageFiles = (await fs.readdir(path.join(SRC, 'pages'))).filter((f) => f.endsWith('.html'));
-for (const f of pageFiles) {
-  const raw = await fs.readFile(path.join(SRC, 'pages', f), 'utf8');
-  const m = raw.match(/^<!--page\s+(\{[\s\S]*?\})\s*-->\s*/);
-  if (!m) throw new Error(`${f} : bloc <!--page {…}--> manquant en tête de fichier`);
-  const meta = JSON.parse(m[1]);
+// Chaque page déclare une clé (home, merci, mentions, politique, 404) qui relie ses versions traduites.
+const pages = [];
+for (const lang of LANGS) {
+  const dir = path.join(SRC, 'pages', ...(lang === 'fr' ? [] : [lang]));
+  for (const f of (await fs.readdir(dir)).filter((x) => x.endsWith('.html'))) {
+    const raw = await fs.readFile(path.join(dir, f), 'utf8');
+    const m = raw.match(/^<!--page\s+(\{[\s\S]*?\})\s*-->\s*/);
+    if (!m) throw new Error(`${lang}/${f} : bloc <!--page {…}--> manquant en tête de fichier`);
+    const meta = JSON.parse(m[1]);
+    if (!meta.key || !meta.route) throw new Error(`${lang}/${f} : « key » et « route » obligatoires dans le bloc <!--page {…}-->`);
+    pages.push({ lang, file: f, meta, body: raw.slice(m[0].length) });
+  }
+}
+const routes = Object.fromEntries(LANGS.map((l) => [l, {}]));
+for (const p of pages) routes[p.lang][p.meta.key] = p.meta.route;
+for (const p of pages.filter((x) => x.lang === 'fr')) {
+  for (const l of LANGS) if (!routes[l][p.meta.key]) throw new Error(`Page « ${p.meta.key} » absente en ${l} (src/pages/${l}/)`);
+}
+
+// Sélecteur de langue : même page dans l'autre langue (accueil pour la 404).
+function langSwitchHtml(lang, key) {
+  const links = LANGS.map((l) => {
+    const href = key === '404' ? T[l].home : routes[l][key];
+    return `<a class="lang__opt" href="${href}" hreflang="${T[l].hreflang}" lang="${T[l].hreflang}"${l === lang ? ' aria-current="true"' : ''}>${T[l].code}<span class="sr-only"> · ${esc(T[l].nom)}</span></a>`;
+  });
+  return `<nav class="lang" aria-label="${esc(T[lang].lang_label)}">${links.join('')}</nav>`;
+}
+function alternatesHtml(key) {
+  if (key === '404') return '';
+  return LANGS.map((l) => `<link rel="alternate" hreflang="${T[l].hreflang}" href="${SITE_URL}${routes[l][key]}">`)
+    .concat(`<link rel="alternate" hreflang="x-default" href="${SITE_URL}${routes.fr[key]}">`).join('\n');
+}
+// /  → index.html · /en/ → en/index.html · /404 → 404.html · /en/404 → en/404.html · /merci → merci/index.html
+const outPath = (route) => (route.endsWith('/') ? route.slice(1) + 'index.html' : route.endsWith('/404') ? route.slice(1) + '.html' : route.slice(1) + '/index.html');
+
+const byLang = Object.fromEntries(LANGS.map((l) => [l, { infos: infosFor(l) }]));
+for (const l of LANGS) byLang[l].computed = computedFor(byLang[l].infos, T[l]);
+
+for (const { lang, meta, body } of pages) {
+  const t = T[lang];
   const ctx = {
-    ...baseCtx,
+    ...byLang[lang].infos, ...byLang[lang].computed,
+    site_url: SITE_URL,
+    pixel: ENV.pixel,
+    endpoint: ENV.endpoint,
     ...meta,
+    lang, t,
     robots: ENV.indexation ? meta.robots : 'noindex, nofollow',
-    base: meta.route === '/' ? '' : '/',
+    home: t.home,
+    base: meta.key === 'home' ? '' : t.home,
+    merci_url: routes[lang].merci,
+    lang_switch_html: langSwitchHtml(lang, meta.key),
+    alternates_html: alternatesHtml(meta.key),
+    og_locale_alt_html: LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternate" content="${T[l].og_locale}">`).join('\n'),
     scripts_html: (meta.scripts || []).map((s) => `<script src="${assetMap['/assets/js/' + SCRIPTS[s]]}" defer></script>`).join('\n'),
   };
-  const html = postProcess(render(raw.slice(m[0].length), ctx));
-  const out = meta.route === '/' ? 'index.html' : meta.route === '/404' ? '404.html' : path.join(meta.route.slice(1), 'index.html');
+  const html = postProcess(render(body, ctx), lang);
+  const out = outPath(meta.route);
   await fs.mkdir(path.dirname(path.join(DIST, out)), { recursive: true });
   await fs.writeFile(path.join(DIST, out), html);
 }
 
 // En-tête X-Robots-Tag (fichier _headers lu par Netlify), aligné sur la balise robots.
+const noindexPaths = pages.filter((p) => /noindex/.test(p.meta.robots)).flatMap((p) =>
+  (p.meta.key === '404' ? ['/' + outPath(p.meta.route)] : [p.meta.route, p.meta.route + '/*']));
 await fs.writeFile(path.join(DIST, '_headers'), ENV.indexation
-  ? '/merci\n  X-Robots-Tag: noindex\n/merci/*\n  X-Robots-Tag: noindex\n/404.html\n  X-Robots-Tag: noindex\n'
+  ? noindexPaths.map((p) => `${p}\n  X-Robots-Tag: noindex\n`).join('')
   : '/*\n  X-Robots-Tag: noindex, nofollow\n');
 
 // ---------------------------------------------------------------------------
@@ -316,6 +388,7 @@ if (todos.length) {
   log(`\n${STRICT ? '✗' : '!'} ${todos.length} repère(s) à remplacer avant la mise en ligne :`);
   for (const t of todos) log('  - ' + t);
 }
+if (traductions.length) console.warn(`\n! ${traductions.length} traduction(s) à revoir :\n` + traductions.map((x) => '  - ' + x).join('\n'));
 if (!ENV.endpoint && !STRICT) console.warn('\n! FORM_ENDPOINT absent : le formulaire fonctionne en mode démonstration (aucun envoi).');
 if (!ENV.indexation) console.warn('\n! INDEXATION absente : toutes les pages en noindex, nofollow (balise et en-tête). Mettre INDEXATION=true au lancement.');
 if (!ENV.pixel) console.warn('\n! META_PIXEL_ID absent : pixel Meta, bandeau cookies et liens « Gérer mes cookies » désactivés.');

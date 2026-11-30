@@ -44,7 +44,8 @@
     n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
     var s = document.createElement('script');
     s.async = true;
-    s.src = 'https://connect.facebook.net/fr_FR/fbevents.js';
+    var locale = { en: 'en_US', es: 'es_LA' }[(document.documentElement.getAttribute('lang') || 'fr').slice(0, 2)] || 'fr_FR';
+    s.src = 'https://connect.facebook.net/' + locale + '/fbevents.js';
     document.head.appendChild(s);
     // Pas de configuration automatique ni de correspondance avancée : aucune donnée du formulaire.
     window.fbq('set', 'autoConfig', false, PIXEL_ID);

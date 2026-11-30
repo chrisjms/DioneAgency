@@ -20,7 +20,11 @@ createServer((req, res) => {
   if (existsSync(file) && statSync(file).isDirectory()) file = path.join(file, 'index.html');
   else if (!existsSync(file) && existsSync(file + '/index.html')) file = path.join(file, 'index.html');
   let status = 200;
-  if (!existsSync(file)) { file = path.join(DIST, '404.html'); status = 404; }
+  if (!existsSync(file)) {
+    const lang = url.pathname.match(/^\/(en|es)\//);
+    file = path.join(DIST, lang ? `${lang[1]}/404.html` : '404.html');
+    status = 404;
+  }
   res.writeHead(status, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
   createReadStream(file).pipe(res);
 }).listen(PORT, () => console.log(`Aperçu : http://localhost:${PORT}`));

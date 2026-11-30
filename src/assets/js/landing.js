@@ -4,22 +4,66 @@
 (function () {
   'use strict';
 
-  var MSG = {
-    prenom: 'Indique ton prénom ou un pseudo (2 caractères minimum).',
-    instagramVide: 'Indique ton @ Instagram pour que je puisse te répondre.',
-    instagramFormat: 'Ton identifiant Instagram ne semble pas complet. Exemple\u00A0: @tonpseudo',
-    whatsappVide: 'Indique ton numéro WhatsApp pour que je puisse te répondre.',
-    whatsappFormat: 'Vérifie ton numéro. Exemple\u00A0: 06\u00A012\u00A034\u00A056\u00A078, ou +32\u00A0470\u00A012\u00A034\u00A056 hors de France.',
-    majeure: 'Coche cette case pour confirmer que tu as 18 ans ou plus. Les candidatures sont réservées aux personnes majeures.',
-    pays: 'Choisis ton pays dans la liste.',
-    ageVide: 'Indique ton âge.',
-    ageNombre: 'Indique ton âge en chiffres, par exemple 24.',
-    ageMineur: 'Dione Agency s\'adresse uniquement aux personnes majeures. Nous ne pouvons pas donner suite à ta candidature.',
-    situation: 'Choisis la situation qui te correspond le mieux.',
-    disponibilites: 'Choisis au moins un créneau pour notre appel.',
-    message: 'Ton message est un peu long\u00A0: 1000\u00A0caractères maximum.',
-    consentement: 'Ton accord est nécessaire pour que je puisse te recontacter.'
+  // Textes selon la langue de la page (<html lang>) : fr, en ou es.
+  var LANG = (document.documentElement.getAttribute('lang') || 'fr').slice(0, 2);
+  var TEXTES = {
+    fr: {
+      prenom: 'Indique ton prénom ou un pseudo (2 caractères minimum).',
+      instagramVide: 'Indique ton @ Instagram pour que je puisse te répondre.',
+      instagramFormat: 'Ton identifiant Instagram ne semble pas complet. Exemple : @tonpseudo',
+      whatsappVide: 'Indique ton numéro WhatsApp pour que je puisse te répondre.',
+      whatsappFormat: 'Vérifie ton numéro. Exemple : 06 12 34 56 78, ou +32 470 12 34 56 hors de France.',
+      majeure: 'Coche cette case pour confirmer que tu as 18 ans ou plus. Les candidatures sont réservées aux personnes majeures.',
+      pays: 'Choisis ton pays dans la liste.',
+      ageVide: 'Indique ton âge.',
+      ageNombre: 'Indique ton âge en chiffres, par exemple 24.',
+      ageMineur: 'Dione Agency s\'adresse uniquement aux personnes majeures. Nous ne pouvons pas donner suite à ta candidature.',
+      situation: 'Choisis la situation qui te correspond le mieux.',
+      disponibilites: 'Choisis au moins un créneau pour notre appel.',
+      message: 'Ton message est un peu long : 1000 caractères maximum.',
+      consentement: 'Ton accord est nécessaire pour que je puisse te recontacter.',
+      etape1: 'Étape 1 sur 2', etape2: 'Étape 2 sur 2', nom1: 'Tes coordonnées', nom2: 'Ton profil',
+      envoyer: 'Envoyer ma candidature', envoi: 'Envoi…'
+    },
+    en: {
+      prenom: 'Enter your first name or a nickname (at least 2 characters).',
+      instagramVide: 'Enter your Instagram @ so I can reply to you.',
+      instagramFormat: 'Your Instagram username looks incomplete. Example: @yourusername',
+      whatsappVide: 'Enter your WhatsApp number so I can reply to you.',
+      whatsappFormat: 'Check your number and include your country code. Example: +44 7911 123456.',
+      majeure: 'Tick this box to confirm you are 18 or older. Applications are open to adults only.',
+      pays: 'Choose your country from the list.',
+      ageVide: 'Enter your age.',
+      ageNombre: 'Enter your age in numbers, for example 24.',
+      ageMineur: 'Dione Agency is for adults only. We can\'t take your application any further.',
+      situation: 'Choose the situation that fits you best.',
+      disponibilites: 'Choose at least one time slot for our call.',
+      message: 'Your message is a little long: 1,000 characters maximum.',
+      consentement: 'I need your consent to be able to contact you.',
+      etape1: 'Step 1 of 2', etape2: 'Step 2 of 2', nom1: 'Your contact details', nom2: 'Your profile',
+      envoyer: 'Send my application', envoi: 'Sending…'
+    },
+    es: {
+      prenom: 'Escribí tu nombre o un apodo (mínimo 2 caracteres).',
+      instagramVide: 'Escribí tu @ de Instagram para que pueda responderte.',
+      instagramFormat: 'Tu usuario de Instagram parece incompleto. Ejemplo: @tuusuario',
+      whatsappVide: 'Escribí tu número de WhatsApp para que pueda responderte.',
+      whatsappFormat: 'Revisá tu número e incluí el código de país. Ejemplo: +54 9 11 1234 5678.',
+      majeure: 'Marcá esta casilla para confirmar que tenés 18 años o más. Las postulaciones son solo para mayores de edad.',
+      pays: 'Elegí tu país de la lista.',
+      ageVide: 'Escribí tu edad.',
+      ageNombre: 'Escribí tu edad en números, por ejemplo 24.',
+      ageMineur: 'Dione Agency es solo para mayores de edad. No podemos avanzar con tu postulación.',
+      situation: 'Elegí la opción que mejor describe tu situación.',
+      disponibilites: 'Elegí al menos un horario para nuestra llamada.',
+      message: 'Tu mensaje es un poco largo: máximo 1000 caracteres.',
+      consentement: 'Necesito tu acuerdo para poder contactarte.',
+      etape1: 'Paso 1 de 2', etape2: 'Paso 2 de 2', nom1: 'Tus datos de contacto', nom2: 'Tu perfil',
+      envoyer: 'Enviar mi postulación', envoi: 'Enviando…'
+    }
   };
+  if (!TEXTES[LANG]) LANG = 'fr';
+  var MSG = TEXTES[LANG];
   var ALERT_ICON = '<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>';
   var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
   var TIMEOUT_MS = 15000;
@@ -50,6 +94,7 @@
     var d = t.replace(/\D/g, '');
     if (t.charAt(0) !== '+') {
       if (d.indexOf('00') === 0) d = d.slice(2);                        // 0033… → +33…
+      else if (LANG !== 'fr') return { ok: false };                     // en, es : indicatif du pays obligatoire
       else if (/^0[1-9][0-9]{8}$/.test(d)) d = '33' + d.slice(1);      // 06 12 34 56 78 → +33 6 12 34 56 78
       else if (d.charAt(0) === '0') return { ok: false };              // autre numéro national : indicatif requis
     }
@@ -75,6 +120,7 @@
     var submitBtn = form.querySelector('[data-submit]');
     var submitLabel = form.querySelector('[data-submit-label]');
     var endpoint = form.getAttribute('data-endpoint') || '';
+    var merciUrl = form.getAttribute('data-merci') || '/merci';
     var step = 1;
     var busy = false;
 
@@ -196,8 +242,8 @@
       step = n;
       fs1.hidden = n !== 1;
       fs2.hidden = n !== 2;
-      stepLabel.textContent = n === 2 ? 'Étape 2 sur 2' : 'Étape 1 sur 2';
-      stepName.textContent = n === 2 ? 'Ton profil' : 'Tes coordonnées';
+      stepLabel.textContent = n === 2 ? MSG.etape2 : MSG.etape1;
+      stepName.textContent = n === 2 ? MSG.nom2 : MSG.nom1;
       stepSeg.classList.toggle('is-on', n === 2);
       card.scrollIntoView({ block: 'start' });
       title.focus({ preventScroll: true });
@@ -207,7 +253,7 @@
       busy = on;
       submitBtn.disabled = on;
       if (on) submitBtn.setAttribute('aria-busy', 'true'); else submitBtn.removeAttribute('aria-busy');
-      submitLabel.textContent = on ? 'Envoi…' : 'Envoyer ma candidature';
+      submitLabel.textContent = on ? MSG.envoi : MSG.envoyer;
     }
 
     function payload() {
@@ -216,6 +262,7 @@
       var data = {
         soumis_le: new Date().toISOString(),
         prenom: el.prenom.value.trim(),
+        langue: LANG,
         canal: c,
         instagram: c === 'instagram' ? el.instagram.value.trim().replace(/^@/, '') : '',
         whatsapp: c === 'whatsapp' ? normalizeWhatsapp(el.whatsapp.value).value : '',
@@ -274,7 +321,7 @@
       alertBox.hidden = true;
 
       // Piège à robots rempli : succès affiché, rien n'est enregistré, pas d'événement Lead.
-      if (el.site_web.value) { window.location.assign('/merci'); return; }
+      if (el.site_web.value) { window.location.assign(merciUrl); return; }
 
       var data = payload();
       setBusy(true);
@@ -287,7 +334,7 @@
         ssSet('dione_prenom', data.prenom);
         ssSet('dione_canal', data.canal);
         ssSet('dione_lead', '1');
-        window.location.assign('/merci');
+        window.location.assign(merciUrl);
       });
     }
 

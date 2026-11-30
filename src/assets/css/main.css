@@ -237,6 +237,46 @@ mark.todo {
   .header-cta { display: inline-flex; min-height: 46px; padding: 0 24px; font-size: 16px; }
 }
 
+/* Sélecteur de langue (FR · EN · ES) ------------------------------------------------------ */
+.lang {
+  display: inline-flex; align-items: center; gap: 2px; padding: 3px; flex: none;
+  border: 1px solid var(--color-line); border-radius: var(--radius-pill);
+  background: var(--color-paper); box-shadow: inset 0 1px 2px rgba(43, 27, 33, 0.05);
+}
+.lang__opt {
+  position: relative; display: inline-grid; place-items: center; min-width: 34px; height: 26px; padding: 0 7px;
+  border-radius: var(--radius-pill); color: var(--color-muted); text-decoration: none;
+  font: 600 12px/1 var(--font-sans); letter-spacing: 0.06em;
+  transition: color var(--duration) var(--ease), background-color var(--duration) var(--ease);
+}
+.lang__opt::after { content: ''; position: absolute; inset: -9px -1px; } /* zone tactile de 44 px de haut */
+.lang__opt:hover { color: var(--color-ink); background: var(--color-accent-tint); }
+.lang__opt[aria-current] { color: var(--color-cream); background: var(--color-ink); view-transition-name: langue-active; }
+.lang__opt[aria-current]:hover { color: var(--color-cream); background: var(--color-ink); }
+.lang__opt:focus-visible { outline-offset: 2px; border-radius: var(--radius-pill); }
+@media (max-width: 559.98px) {
+  /* Mobile : le badge 18+ se réduit à sa pastille pour laisser la place au sélecteur */
+  .site-header__end { gap: 10px; }
+  .age:not(.age--compact) { gap: 0; padding: 0 3px; }
+  .age:not(.age--compact) .age__label { display: none; }
+}
+@media (min-width: 1024px) {
+  .lang__opt { min-width: 38px; height: 30px; font-size: 13px; }
+  .nav a { white-space: nowrap; }
+}
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  /* Petit écran d'ordinateur : menu resserré, badge 18+ réduit à sa pastille */
+  .nav { gap: 22px; }
+  .site-header__end { gap: 12px; }
+  .age:not(.age--compact) { gap: 0; padding: 0 3px; }
+  .age:not(.age--compact) .age__label { display: none; }
+}
+/* Changement de page (Chrome, Safari) : fondu, et la pastille active glisse vers la nouvelle langue */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.22s; }
+::view-transition-group(langue-active) { animation-duration: 0.38s; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
 /* Images et emplacements ---------------------------------------------------------------- */
 .media { position: relative; overflow: hidden; border-radius: var(--radius-image); background: var(--color-sand); }
 .media img, .media picture { width: 100%; height: 100%; object-fit: cover; }

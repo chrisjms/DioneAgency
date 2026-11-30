@@ -1,0 +1,17 @@
+{{#pixel}}<div class="cookie" id="cookie-banner" role="dialog" aria-labelledby="cookie-title" hidden>
+<div class="cookie__head">{{icon:cookie}}<h2 class="cookie__title" id="cookie-title" tabindex="-1">Cookies</h2></div>
+<p class="cookie__text">With your consent, we use an advertising cookie (Meta pixel) to measure how well our ads perform. Nothing is stored without your consent, and you can change your mind at any time from “Manage cookies”.</p>
+<div class="cookie__actions">
+<button type="button" class="btn btn--secondary" data-consent="refuse">Reject all</button>
+<button type="button" class="btn btn--secondary" data-consent="accepte">Accept all</button>
+</div>
+<button type="button" class="btn-link cookie__more" aria-expanded="false" aria-controls="cookie-panel" data-cookie-more>Customize my choices</button>
+<div class="cookie__panel" id="cookie-panel" hidden>
+<div class="switch-row">
+<label class="switch-row__label" for="consent-meta">Ad measurement (Meta)</label>
+<input class="switch" type="checkbox" role="switch" id="consent-meta" aria-describedby="consent-meta-desc">
+</div>
+<p class="switch-row__desc" id="consent-meta-desc">Lets us know whether our ads bring in applications. Off by default.</p>
+<button type="button" class="btn btn--secondary btn--block" data-consent-save>Save my choices</button>
+</div>
+</div>{{/pixel}}

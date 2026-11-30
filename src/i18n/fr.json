@@ -1,0 +1,18 @@
+{
+  "_aide": "Textes d'interface communs à toutes les pages françaises. Les autres textes sont dans src/pages/ et src/partials/.",
+  "code": "FR",
+  "nom": "Français",
+  "hreflang": "fr",
+  "og_locale": "fr_FR",
+  "home": "/",
+  "og_image": "/og.png",
+  "og_alt": "Dione Agency : Tu crées du contenu ? On t'accompagne, tu gardes le contrôle.",
+  "lang_label": "Langue",
+  "logo_label": "Dione Agency, accueil",
+  "skip": "Aller au contenu",
+  "age_badge": "Réservé aux majeures",
+  "age_sr": "Réservé aux personnes majeures, 18 ans et plus",
+  "condition_defaut": "Précisée lors de notre échange, avant tout engagement, puis écrite dans le contrat.",
+  "alt_portrait": "{fondateur}, fondateur de Dione Agency",
+  "alt_ambiance": "Un ordinateur portable, un téléphone et un carnet posés sur un lit, avec un plaid rose et une tasse de thé."
+}

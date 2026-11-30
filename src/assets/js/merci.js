@@ -21,7 +21,8 @@
   if (p && prenom) p.textContent = ' ' + prenom;
 
   var suffix = document.querySelector('[data-canal-suffix]');
-  if (suffix && canal) suffix.textContent = ' sur ' + (canal === 'whatsapp' ? 'WhatsApp' : 'Instagram');
+  var sur = { fr: ' sur ', en: ' on ', es: ' por ' }[(document.documentElement.getAttribute('lang') || 'fr').slice(0, 2)] || ' sur ';
+  if (suffix && canal) suffix.textContent = sur + (canal === 'whatsapp' ? 'WhatsApp' : 'Instagram');
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-canal-variant]'), function (el) {
     el.hidden = el.getAttribute('data-canal-variant') !== (canal || 'aucun');

@@ -1,0 +1,39 @@
+<!--page {
+  "key": "mentions",
+  "route": "/en/legal-notice",
+  "title": "Legal notice · Dione Agency",
+  "description": "Legal notice for the dioneagency.fr website.",
+  "robots": "index, follow",
+  "scripts": []
+}-->
+{{> head}}
+<body data-page="legal">
+{{> header}}
+<main id="contenu" class="legal">
+<div class="wrap legal__inner prose">
+<h1 class="h1">Legal notice</h1>
+<p class="prose__meta">This English translation is provided for convenience. If there is any difference, the <a href="/mentions-legales" hreflang="fr" lang="fr">French version</a> prevails.</p>
+
+<h2>Site publisher</h2>
+<p>{{#editeur.nom}}{{editeur.nom}}<br>{{/editeur.nom}}{{^editeur.nom}}Dione Agency<br>{{/editeur.nom}}{{#editeur.adresse}}Address: {{editeur.adresse}}, France<br>{{/editeur.adresse}}{{#editeur.telephone}}Phone: {{editeur.telephone}}<br>{{/editeur.telephone}}Contact: <a href="mailto:{{email}}">{{email}}</a></p>
+
+<h2>Publication director</h2>
+<p>{{fondateur}}</p>
+
+<h2>Hosting</h2>
+<p>{{hebergeur}}<br>Website: netlify.com</p>
+
+<h2>Intellectual property</h2>
+<p>The texts, layout and graphic elements of this site belong to {{#editeur.nom}}{{editeur.nom}} (Dione Agency){{/editeur.nom}}{{^editeur.nom}}Dione Agency{{/editeur.nom}}, except for certain photos used under the Unsplash license, which remain the property of their authors. Any reproduction without written permission is prohibited.</p>
+
+<h2>Personal data{{#pixel}} and cookies{{/pixel}}</h2>
+<p>How the information sent through the application form is handled{{#pixel}}, and how cookies are used, is{{/pixel}}{{^pixel}} is{{/pixel}} explained in the <a href="/en/privacy-policy">privacy policy</a>.</p>
+
+<h2>Audience</h2>
+<p>This site is for adults only.</p>
+</div>
+</main>
+{{> footer}}
+{{> cookie-banner}}
+</body>
+</html>
