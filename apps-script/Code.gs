@@ -11,10 +11,10 @@
  *  Après toute modification de ce fichier : Déployer > Gérer les déploiements > Modifier > Nouvelle version.
  */
 
-var VERSION_SCRIPT = '2026-11-29.3'; // visible en ouvrant l'URL /exec dans un navigateur
+var VERSION_SCRIPT = '2026-11-30.1'; // visible en ouvrant l'URL /exec dans un navigateur
 var ONGLET = 'Candidatures';
 var COLONNES = [
-  'soumis_le', 'prenom', 'canal', 'instagram', 'whatsapp', 'majeure', 'pays', 'ville', 'age',
+  'soumis_le', 'prenom', 'langue', 'canal', 'instagram', 'whatsapp', 'majeure', 'pays', 'ville', 'age',
   'situation', 'interets', 'disponibilites', 'message', 'consentement_rgpd', 'version_consentement',
   'utm_source', 'utm_medium', 'utm_campaign', 'utm_content'
 ];
@@ -24,12 +24,19 @@ var COLONNE_RETENUE = 'retenue';
 var CONSERVATION_JOURS = 183;  // 6 mois pour les candidatures non retenues
 var LIMITE_PAR_HEURE = 30;     // au-delà, les envois sont refusés jusqu'à l'heure suivante
 
-var PAYS = ['France', 'Belgique', 'Suisse', 'Canada', 'Luxembourg', 'Maroc', 'Algérie', 'Tunisie', 'Autre'];
+// Noms en français dans la feuille, quelle que soit la langue du site (l'affichage est traduit, pas la valeur).
+var PAYS = [
+  'France', 'Belgique', 'Suisse', 'Canada', 'Luxembourg', 'Maroc', 'Algérie', 'Tunisie',
+  'Royaume-Uni', 'Irlande', 'États-Unis', 'Australie',
+  'Argentine', 'Uruguay', 'Chili', 'Paraguay', 'Bolivie', 'Pérou', 'Équateur', 'Colombie', 'Venezuela', 'Mexique', 'Espagne',
+  'Autre'
+];
+var LANGUES = ['fr', 'en', 'es'];
 var SITUATIONS = ['debutante', 'creatrice', 'plateforme'];
 var INTERETS = ['messages', 'strategie', 'demarrage', 'autre'];
 var DISPONIBILITES = ['matin', 'apres_midi', 'soir'];
 var LONGUEUR_MAX = {
-  prenom: 40, instagram: 30, whatsapp: 16, pays: 20, ville: 60, age: 2, situation: 20,
+  prenom: 40, langue: 2, instagram: 30, whatsapp: 16, pays: 20, ville: 60, age: 2, situation: 20,
   interets: 60, disponibilites: 40, message: 1000, version_consentement: 20,
   utm_source: 100, utm_medium: 100, utm_campaign: 100, utm_content: 100
 };
@@ -82,6 +89,7 @@ function nettoyer(p) {
     d[k] = v;
   });
   d.instagram = d.instagram.replace(/^@/, '');
+  if (LANGUES.indexOf(d.langue) < 0) d.langue = ''; // ancienne version du site : langue non transmise
   return d;
 }
 
@@ -174,7 +182,21 @@ function feuilleCandidatures() {
     feuille.getRange('A:A').setNumberFormat('dd/mm/yyyy hh:mm:ss');
     feuille.getRange(1, 1, 1, COLONNES.length + 1).setFontWeight('bold');
   }
+  ajouterColonnesManquantes(feuille);
   return feuille;
+}
+
+// Feuille créée par une version précédente : insère les colonnes ajoutées depuis (ex. « langue ») à leur place,
+// en décalant les données existantes. Sans cela, la purge lirait la case « retenue » dans la mauvaise colonne.
+function ajouterColonnesManquantes(feuille) {
+  var nb = Math.max(feuille.getLastColumn(), 1);
+  var entetes = feuille.getRange(1, 1, 1, nb).getValues()[0];
+  for (var i = 0; i < COLONNES.length; i++) {
+    if (entetes[i] === COLONNES[i] || entetes.indexOf(COLONNES[i]) >= 0) continue;
+    feuille.insertColumnBefore(i + 1);
+    feuille.getRange(1, i + 1).setValue(COLONNES[i]).setFontWeight('bold');
+    entetes.splice(i, 0, COLONNES[i]);
+  }
 }
 
 /** Supprime les candidatures non retenues de plus de 6 mois. Lancée chaque semaine par « installer ». */
