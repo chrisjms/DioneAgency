@@ -1,0 +1,126 @@
+<div class="form-card" id="formulaire">
+<noscript><p class="form-alert form-alert--static">El formulario necesita JavaScript. Activalo o escribime a <a href="mailto:{{email}}">{{email}}</a>.</p></noscript>
+<form class="form" id="candidature-form" novalidate aria-labelledby="candidature-titre" data-endpoint="{{endpoint}}" data-consent-version="{{version_consentement}}" data-merci="{{merci_url}}">
+
+<div class="steps-ind">
+<h3 class="steps-ind__title" id="form-step-title" tabindex="-1"><span data-step-label>Paso 1 de 2</span><span class="sr-only"> · </span><span class="steps-ind__name" data-step-name>Tus datos de contacto</span></h3>
+<div class="steps-ind__bar" aria-hidden="true"><span class="is-on"></span><span data-step-seg></span></div>
+</div>
+
+<fieldset class="fs" id="etape-1">
+<legend class="sr-only">Paso 1 de 2: tus datos de contacto</legend>
+
+<div class="field" data-field="prenom">
+<label class="label" for="f-prenom">Nombre o apodo</label>
+<input class="input" id="f-prenom" name="prenom" type="text" autocomplete="given-name" maxlength="40" placeholder="Ej.: Sofi" required>
+</div>
+
+<fieldset class="group">
+<legend class="label">¿Por dónde preferís que te responda?</legend>
+<div class="choices choices--2">
+<label class="choice"><input type="radio" name="canal" value="instagram" checked>Instagram</label>
+<label class="choice"><input type="radio" name="canal" value="whatsapp">WhatsApp</label>
+</div>
+</fieldset>
+
+<div class="field" data-field="instagram" id="champ-instagram">
+<label class="label" for="f-instagram">Tu @ de Instagram</label>
+<input class="input" id="f-instagram" name="instagram" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="31" placeholder="@tuusuario">
+</div>
+
+<div class="field" data-field="whatsapp" id="champ-whatsapp" hidden>
+<label class="label" for="f-whatsapp">Tu número de WhatsApp</label>
+<input class="input" id="f-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+54 9 11 1234 5678" aria-describedby="aide-whatsapp">
+<p class="help" id="aide-whatsapp">Con el código de país, por ejemplo +54 9 en Argentina o +52 en México.</p>
+</div>
+
+<div class="field" data-field="majeure">
+<label class="choice confirm"><input type="checkbox" name="majeure" value="true" required><span>Confirmo que tengo 18 años o más</span></label>
+</div>
+
+<button type="submit" class="btn btn--primary btn--block" data-next>Continuar{{icon:fleche-droite}}</button>
+<p class="form-note">No te pedimos fotos, documento de identidad ni apellido.</p>
+</fieldset>
+
+<fieldset class="fs" id="etape-2" hidden>
+<legend class="sr-only">Paso 2 de 2: tu perfil</legend>
+
+<div class="field" data-field="pays">
+<label class="label" for="f-pays">País</label>
+<select class="input" id="f-pays" name="pays" autocomplete="country-name" required>
+<option value="">Elegí un país</option>
+<option value="Argentine">Argentina</option>
+<option value="Bolivie">Bolivia</option>
+<option value="Chili">Chile</option>
+<option value="Colombie">Colombia</option>
+<option value="Équateur">Ecuador</option>
+<option value="Espagne">España</option>
+<option value="Mexique">México</option>
+<option value="Paraguay">Paraguay</option>
+<option value="Pérou">Perú</option>
+<option value="Uruguay">Uruguay</option>
+<option value="Venezuela">Venezuela</option>
+<option value="France">Francia</option>
+<option value="Autre">Otro país</option>
+</select>
+</div>
+
+<div class="row" data-field="age">
+<div class="field">
+<label class="label" for="f-ville">Ciudad <span class="opt">(opcional)</span></label>
+<input class="input" id="f-ville" name="ville" type="text" autocomplete="address-level2" maxlength="60">
+</div>
+<div class="field">
+<label class="label" for="f-age">Edad</label>
+<input class="input" id="f-age" name="age" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="2" placeholder="Ej.: 24" required>
+</div>
+</div>
+
+<fieldset class="group" data-field="situation">
+<legend class="label">Tu situación</legend>
+<div class="choices">
+<label class="choice"><input type="radio" name="situation" value="debutante">Estoy empezando</label>
+<label class="choice"><input type="radio" name="situation" value="creatrice">Ya creo contenido</label>
+<label class="choice"><input type="radio" name="situation" value="plateforme">Ya estoy en una plataforma</label>
+</div>
+</fieldset>
+
+<fieldset class="group">
+<legend class="label">Lo que más te interesa <span class="opt">(opcional)</span></legend>
+<div class="choices choices--2 choices--small">
+<label class="choice"><input type="checkbox" name="interets" value="messages">Gestión de mensajes</label>
+<label class="choice"><input type="checkbox" name="interets" value="strategie">Estrategia</label>
+<label class="choice"><input type="checkbox" name="interets" value="demarrage">Arrancar</label>
+<label class="choice"><input type="checkbox" name="interets" value="autre">Otro</label>
+</div>
+</fieldset>
+
+<fieldset class="group" data-field="disponibilites">
+<legend class="label">¿Cuándo podés para una llamada?</legend>
+<div class="choices choices--3">
+<label class="choice"><input type="checkbox" name="disponibilites" value="matin">Mañana</label>
+<label class="choice"><input type="checkbox" name="disponibilites" value="apres_midi">Tarde</label>
+<label class="choice"><input type="checkbox" name="disponibilites" value="soir">Noche</label>
+</div>
+</fieldset>
+
+<div class="field" data-field="message">
+<label class="label" for="f-message">¿Un mensaje? <span class="opt">(opcional)</span></label>
+<textarea class="input" id="f-message" name="message" rows="4" maxlength="1000" placeholder="Una pregunta, algo sobre tu situación…"></textarea>
+</div>
+
+<div class="field" data-field="consentement_rgpd">
+<label class="choice confirm confirm--rgpd"><input type="checkbox" name="consentement_rgpd" value="true" required><span>Acepto que Dione Agency use esta información para contactarme sobre mi postulación. <a href="/es/politica-de-privacidad" data-policy-open>Política de privacidad</a></span></label>
+</div>
+
+<div class="form-alert" id="form-alert" role="alert" hidden>{{icon:alerte}}<p>No se pudo enviar tu postulación. Revisá tu conexión y volvé a intentarlo. Si el problema sigue, escribime a <a href="mailto:{{email}}">{{email}}</a>.</p></div>
+
+<div class="actions">
+<button type="submit" class="btn btn--primary btn--block" data-submit><span class="spinner" aria-hidden="true"></span><span data-submit-label>Enviar mi postulación</span></button>
+<button type="button" class="btn-link" data-back>Volver al paso 1</button>
+</div>
+</fieldset>
+
+<div class="hp" aria-hidden="true"><label for="f-site">No completar</label><input id="f-site" type="text" name="site_web" tabindex="-1" autocomplete="off"></div>
+</form>
+</div>

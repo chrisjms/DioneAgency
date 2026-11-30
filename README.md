@@ -1,6 +1,6 @@
 # Dione Agency · site
 
-Landing de recrutement (`/`), page de remerciement (`/merci`), mentions légales, politique de confidentialité, page 404. HTML et CSS statiques, JavaScript limité au formulaire, au bandeau cookies et au bouton collant. Aucune dépendance : Node 20 suffit.
+Landing de recrutement (`/`), page de remerciement (`/merci`), mentions légales, politique de confidentialité, page 404, en français, en anglais (`/en/`) et en espagnol d'Amérique latine (`/es/`, voseo argentin). HTML et CSS statiques, JavaScript limité au formulaire, au bandeau cookies et au bouton collant. Aucune dépendance : Node 20 suffit.
 
 Référence fonctionnelle : le dossier `../dione-agency-handoff/` (textes, spec du formulaire, design system).
 
@@ -28,6 +28,15 @@ Sans `FORM_ENDPOINT`, le formulaire tourne en **mode démonstration** : il valid
 3. Domaine : `dioneagency.fr` en principal, `www` redirigé. HTTPS activé par Netlify.
 4. En-têtes de sécurité (CSP comprise) dans `netlify.toml`. La CSP autorise uniquement le site, Google Apps Script et Meta.
 5. Indexation pilotée par la variable `INDEXATION`. Vide (par défaut) : toutes les pages en `noindex, nofollow`, balise `robots` et en-tête `X-Robots-Tag` (fichier `dist/_headers` généré par le build). Au lancement : `INDEXATION=true` dans Netlify puis redéployer ; chaque page reprend alors la valeur `robots` de son bloc `<!--page {…}-->` (`/merci` et la 404 restent en `noindex`). `robots.txt` ne bloque rien, pour que les moteurs lisent bien la consigne.
+
+## Langues
+
+- Le français est la référence. Chaque langue a son fichier `src/i18n/<code>.json` (textes d'interface et traduction des valeurs de `infos.json`), ses pages dans `src/pages/<code>/` et ses partiels traduits dans `src/partials/<code>/` (`head`, `logo`, `header-simple` et les badges 18+ sont communs).
+- Adresses : `/en/`, `/en/thank-you`, `/en/legal-notice`, `/en/privacy-policy` ; `/es/`, `/es/gracias`, `/es/aviso-legal`, `/es/politica-de-privacidad`. Chaque page déclare une `key` (home, merci, mentions, politique, 404) qui relie ses traductions : sélecteur FR · EN · ES dans l'en-tête et balises `hreflang`.
+- Si tu modifies un texte de `infos.json`, le build signale la traduction à mettre à jour (le français d'origine est gardé dans `_fr`). Un texte modifié directement dans une page française doit être reporté à la main dans `src/pages/en/` et `src/pages/es/`.
+- Les traductions des mentions légales et de la politique indiquent que la version française prévaut.
+- Formulaire : les valeurs envoyées restent en français (pays, situation…) ; seule la colonne `langue` (fr, en, es) indique la version du site. Hors version française, le numéro WhatsApp doit commencer par l'indicatif du pays.
+- Images de partage : `og.png`, `og-en.png`, `og-es.png` dans `src/static/`.
 
 ## Formulaire → Google Sheets
 

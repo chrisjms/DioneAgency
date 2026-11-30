@@ -1,0 +1,39 @@
+<!--page {
+  "key": "mentions",
+  "route": "/es/aviso-legal",
+  "title": "Aviso legal · Dione Agency",
+  "description": "Aviso legal del sitio dioneagency.fr.",
+  "robots": "index, follow",
+  "scripts": []
+}-->
+{{> head}}
+<body data-page="legal">
+{{> header}}
+<main id="contenu" class="legal">
+<div class="wrap legal__inner prose">
+<h1 class="h1">Aviso legal</h1>
+<p class="prose__meta">Esta traducción al español se ofrece para tu comodidad. En caso de diferencia, prevalece la <a href="/mentions-legales" hreflang="fr" lang="fr">versión en francés</a>.</p>
+
+<h2>Editor del sitio</h2>
+<p>{{#editeur.nom}}{{editeur.nom}}<br>{{/editeur.nom}}{{^editeur.nom}}Dione Agency<br>{{/editeur.nom}}{{#editeur.adresse}}Dirección: {{editeur.adresse}}, Francia<br>{{/editeur.adresse}}{{#editeur.telephone}}Teléfono: {{editeur.telephone}}<br>{{/editeur.telephone}}Contacto: <a href="mailto:{{email}}">{{email}}</a></p>
+
+<h2>Director de la publicación</h2>
+<p>{{fondateur}}</p>
+
+<h2>Alojamiento</h2>
+<p>{{hebergeur}}<br>Sitio web: netlify.com</p>
+
+<h2>Propiedad intelectual</h2>
+<p>Los textos, el diseño y los elementos gráficos de este sitio pertenecen a {{#editeur.nom}}{{editeur.nom}} (Dione Agency){{/editeur.nom}}{{^editeur.nom}}Dione Agency{{/editeur.nom}}, salvo algunas fotos usadas bajo la licencia de Unsplash, que siguen siendo propiedad de sus autores. Queda prohibida toda reproducción sin autorización escrita.</p>
+
+<h2>Datos personales{{#pixel}} y cookies{{/pixel}}</h2>
+<p>El tratamiento de la información enviada mediante el formulario de postulación {{#pixel}}y el uso de cookies se explican{{/pixel}}{{^pixel}}se explica{{/pixel}} en la <a href="/es/politica-de-privacidad">política de privacidad</a>.</p>
+
+<h2>Público</h2>
+<p>Este sitio es solo para mayores de edad.</p>
+</div>
+</main>
+{{> footer}}
+{{> cookie-banner}}
+</body>
+</html>

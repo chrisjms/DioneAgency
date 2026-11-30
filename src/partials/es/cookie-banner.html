@@ -1,0 +1,17 @@
+{{#pixel}}<div class="cookie" id="cookie-banner" role="dialog" aria-labelledby="cookie-title" hidden>
+<div class="cookie__head">{{icon:cookie}}<h2 class="cookie__title" id="cookie-title" tabindex="-1">Cookies</h2></div>
+<p class="cookie__text">Con tu acuerdo, usamos una cookie publicitaria (píxel de Meta) para medir la eficacia de nuestros anuncios. No se guarda nada sin tu acuerdo, y podés cambiar de opinión en cualquier momento desde “Gestionar cookies”.</p>
+<div class="cookie__actions">
+<button type="button" class="btn btn--secondary" data-consent="refuse">Rechazar todo</button>
+<button type="button" class="btn btn--secondary" data-consent="accepte">Aceptar todo</button>
+</div>
+<button type="button" class="btn-link cookie__more" aria-expanded="false" aria-controls="cookie-panel" data-cookie-more>Personalizar mis opciones</button>
+<div class="cookie__panel" id="cookie-panel" hidden>
+<div class="switch-row">
+<label class="switch-row__label" for="consent-meta">Medición publicitaria (Meta)</label>
+<input class="switch" type="checkbox" role="switch" id="consent-meta" aria-describedby="consent-meta-desc">
+</div>
+<p class="switch-row__desc" id="consent-meta-desc">Nos permite saber si nuestros anuncios generan postulaciones. Desactivado por defecto.</p>
+<button type="button" class="btn btn--secondary btn--block" data-consent-save>Guardar mis opciones</button>
+</div>
+</div>{{/pixel}}

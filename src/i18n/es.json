@@ -1,0 +1,38 @@
+{
+  "_aide": "Textes d'interface de la version espagnole (Amérique latine, voseo rioplatense : vos creás, tenés…), et traduction des valeurs de src/infos.json (« infos »). « _fr » : le texte français traduit, pour repérer une traduction devenue obsolète.",
+  "code": "ES",
+  "nom": "Español",
+  "hreflang": "es",
+  "og_locale": "es_LA",
+  "home": "/es/",
+  "og_image": "/og-es.png",
+  "og_alt": "Dione Agency: ¿Creás contenido? Te acompañamos y vos mantenés el control.",
+  "lang_label": "Idioma",
+  "logo_label": "Dione Agency, inicio",
+  "skip": "Saltar al contenido",
+  "age_badge": "Solo mayores de edad",
+  "age_sr": "Solo para mayores de edad, 18 años o más",
+  "condition_defaut": "Se define en nuestra charla, antes de cualquier compromiso, y después queda por escrito en el contrato.",
+  "alt_portrait": "{fondateur}, fundador de Dione Agency",
+  "alt_ambiance": "Una notebook, un celular y un cuaderno sobre una cama, con una manta rosa y una taza de té.",
+  "infos": {
+    "fondateur_parcours": "Soy ingeniero de software, tengo 27 años y me encanta el mundo de la creación de contenido en redes sociales. Mi rol: ayudarte a organizar tu actividad, gestionar los mensajes y seguir tus resultados, sin decidir nunca por vos qué publicás.",
+    "delai_reponse": "24 horas",
+    "conditions_sortie": "Podés terminar el contrato en cualquier momento, con un preaviso por escrito de 30 días.",
+    "modalites_paiement": "Tus ingresos se acumulan en tu cuenta de la plataforma, y sos vos quien pide la transferencia a tu cuenta bancaria, cuando quieras. Para la parte de la agencia, acordamos juntos el ritmo, en general cada dos semanas: te mando una factura y la pagás por transferencia.",
+    "temps_minimum": "También te ayudo a organizarte: con una buena organización, 30 minutos por semana suelen alcanzar.",
+    "duree_contrat": "Un año, que se renueva automáticamente cada año.",
+    "hebergeur": "Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, Estados Unidos",
+    "conservation": "6 meses"
+  },
+  "_fr": {
+    "fondateur_parcours": "Ingénieur logiciel de 27 ans, j'aime l'univers de la création de contenu sur les réseaux sociaux. Mon rôle : t'aider à organiser ton activité, gérer les messages et suivre tes résultats, sans jamais décider à ta place de ce que tu publies.",
+    "delai_reponse": "24 h",
+    "conditions_sortie": "Tu peux mettre fin au contrat à tout moment, avec un préavis écrit de 30 jours.",
+    "modalites_paiement": "Tes revenus s'accumulent sur ton compte de la plateforme, et c'est toi qui demandes leur versement sur ton compte bancaire, quand tu le souhaites. Pour la part de l'agence, nous fixons le rythme ensemble, en général toutes les deux semaines : je t'envoie une facture, que tu règles par virement.",
+    "temps_minimum": "Je t'aide aussi à t'organiser : avec une bonne organisation, 30 minutes par semaine suffisent en général.",
+    "duree_contrat": "Un an, renouvelé automatiquement chaque année.",
+    "hebergeur": "Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, États-Unis",
+    "conservation": "6 mois"
+  }
+}

@@ -1,0 +1,42 @@
+<!--page {
+  "key": "merci",
+  "route": "/es/gracias",
+  "title": "Postulación recibida · Dione Agency",
+  "description": "Recibimos tu postulación.",
+  "robots": "noindex",
+  "scripts": ["merci"]
+}-->
+{{> head}}
+<body data-page="merci">
+{{> header-simple}}
+<main id="contenu" class="merci">
+<div class="wrap merci__inner">
+<span class="merci__check" aria-hidden="true">{{icon:check}}</span>
+<h1 class="h1 merci__title">¡Gracias<span data-prenom></span>! Tu postulación llegó bien.</h1>
+<p class="lead merci__lead">Te respondo en menos de {{delai_reponse}}<span data-canal-suffix></span>.</p>
+
+<section class="next" aria-labelledby="next-titre">
+<h2 class="h3" id="next-titre">¿Y ahora qué?</h2>
+<ol>
+<li><span class="next__num" aria-hidden="true">1</span><p>Leo tu postulación yo mismo.</p></li>
+<li><span class="next__num" aria-hidden="true">2</span>
+<p data-canal-variant="instagram" hidden>Te escribo por Instagram desde la cuenta {{#instagram_officiel}}{{instagram_officiel}}{{/instagram_officiel}}{{^instagram_officiel}}oficial de Dione Agency{{/instagram_officiel}}. Ninguna otra cuenta te va a contactar en nuestro nombre.</p>
+<p data-canal-variant="whatsapp" hidden>Te escribo por WhatsApp desde el número {{#whatsapp_officiel}}{{whatsapp_officiel}}{{/whatsapp_officiel}}{{^whatsapp_officiel}}oficial de Dione Agency{{/whatsapp_officiel}}. Ningún otro número te va a contactar en nuestro nombre.</p>
+<p data-canal-variant="aucun">Te escribo desde la cuenta de Instagram {{#instagram_officiel}}{{instagram_officiel}}{{/instagram_officiel}}{{^instagram_officiel}}oficial{{/instagram_officiel}} o el número de WhatsApp {{#whatsapp_officiel}}{{whatsapp_officiel}}{{/whatsapp_officiel}}{{^whatsapp_officiel}}oficial{{/whatsapp_officiel}} de Dione Agency. Ninguna otra cuenta te va a contactar en nuestro nombre.</p>
+</li>
+<li><span class="next__num" aria-hidden="true">3</span><p>Acordamos juntos un horario para una videollamada de presentación.</p></li>
+</ol>
+</section>
+
+<p class="merci__note">Antes de nuestra videollamada, nunca te voy a pedir por mensaje un pago, fotos ni un documento de identidad.</p>
+
+<div class="merci__links">
+<a href="mailto:{{email}}">{{icon:mail}}¿Alguna pregunta? Escribime</a>
+<a href="/es/">Volver al inicio</a>
+</div>
+</div>
+</main>
+{{> footer-small}}
+{{> cookie-banner}}
+</body>
+</html>
