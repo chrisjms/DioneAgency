@@ -2,7 +2,7 @@
   "_aide": "Remplace chaque valeur entre crochets [À COMPLÉTER …]. Tant qu'il en reste une, la mise en ligne (npm run build:strict, lancé par Netlify en production) échoue. Pour les trois champs marqués « sinon chaîne vide », mets \"\" si tu n'as rien à préciser.",
 
   "fondateur_nom": "James",
-  "fondateur_parcours": "Ingénieur logiciel de 27 ans, j'aime l'univers de la création de contenu sur les réseaux sociaux. Mon rôle : t'aider à organiser ton activité, gérer les messages et suivre tes résultats, sans jamais décider à ta place de ce que tu publies.",
+  "fondateur_parcours": "Ingénieur logiciel de 27 ans, j'aime l'univers de la création de contenu sur les réseaux sociaux. Mon rôle : t'aider à organiser ton activité, gérer les messages et suivre tes résultats, sans jamais décider à ta place de ce que tu publies. Tu as aussi mon numéro personnel, pour qu'on échange librement et que je puisse te conseiller au quotidien.",
   "email": "contact@dioneagency.fr",
   "delai_reponse": "24 h",
 
