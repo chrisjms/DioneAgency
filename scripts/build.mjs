@@ -117,22 +117,24 @@ const has = (f) => existsSync(path.join(IMG_DIR, f));
 const PLACEHOLDER_GIF = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 
 const FILM_SIZES = [400, 720];
-const FILM_COUNT = 12;
-const FILM_FILES = Array.from({ length: FILM_COUNT }, (_, i) => i + 1).flatMap((n) =>
+// Fond du hero : 3 colonnes (1-4-7-10, 2-5-8-11, 3-9-12 ; la photo 6 a été retirée). Pour retirer
+// ou ajouter une photo, modifier cette liste et les fichiers de src/images/film/.
+const FILM_COLS = [[1, 4, 7, 10], [2, 5, 8, 11], [3, 9, 12]];
+const FILM_FILES = FILM_COLS.flat().flatMap((n) =>
   FILM_SIZES.flatMap((w) => [`film/film-${n}-${w}.avif`, `film/film-${n}-${w}.webp`]));
 
-// Fond du hero : 3 colonnes de 4 photos (1-4-7-10, 2-5-8-11, 3-6-9-12). Chaque série est répétée
-// 2 fois pour que la boucle (translation de la moitié) soit continue. Les photos 1 à 3 sont
-// chargées tout de suite, les autres en différé. La 3e colonne, masquée sur mobile,
-// pointe vers un GIF vide en dessous de 768 px : rien n'est téléchargé.
+// Chaque série est répétée 2 fois pour que la boucle (translation de la moitié) soit continue.
+// La 1re photo de chaque colonne est chargée tout de suite, les autres en différé. La 3e colonne,
+// masquée sur mobile, pointe vers un GIF vide en dessous de 768 px : rien n'est téléchargé.
 function filmHtml() {
   const srcset = (n, ext) => FILM_SIZES.map((w) => `/images/film/film-${n}-${w}.${ext} ${w}w`).join(', ');
-  const photo = (n, col, rep) => `<div class="film__item"><picture>
+  const photo = (n, i, col, rep) => `<div class="film__item"><picture>
 ${col === 3 ? `<source media="(max-width: 767.98px)" srcset="${PLACEHOLDER_GIF}">\n` : ''}<source type="image/avif" srcset="${srcset(n, 'avif')}" sizes="(min-width: 768px) 34vw, 50vw">
-<img src="/images/film/film-${n}-400.webp" srcset="${srcset(n, 'webp')}" sizes="(min-width: 768px) 34vw, 50vw" width="400" height="500" alt=""${n <= 3 && rep === 0 ? '' : ' loading="lazy"'} decoding="async">
+<img src="/images/film/film-${n}-400.webp" srcset="${srcset(n, 'webp')}" sizes="(min-width: 768px) 34vw, 50vw" width="400" height="500" alt=""${i === 0 && rep === 0 ? '' : ' loading="lazy"'} decoding="async">
 </picture></div>`;
-  const cols = [1, 2, 3].map((c) => {
-    const set = (rep) => [c, c + 3, c + 6, c + 9].map((n) => photo(n, c, rep)).join('\n');
+  const cols = FILM_COLS.map((liste, k) => {
+    const c = k + 1;
+    const set = (rep) => liste.map((n, i) => photo(n, i, c, rep)).join('\n');
     return `<div class="film__col film__col--${c}">\n${[0, 1].map(set).join('\n')}\n</div>`;
   });
   return `<div class="film" aria-hidden="true">\n${cols.join('\n')}\n</div>`;

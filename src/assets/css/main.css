@@ -336,7 +336,7 @@ mark.todo {
   .film__item { margin-bottom: 14px; border-radius: 18px; }
   .film__col { animation-duration: 93s; }
   .film__col--2 { animation-duration: 107s; }
-  .film__col--3 { animation-duration: 120s; }
+  .film__col--3 { animation-duration: 90s; } /* 3 photos au lieu de 4 : même vitesse de défilement */
 }
 @media (min-width: 1024px) {
   .hero__stage { min-height: min(720px, calc(100vh - 71px)); padding-block: 88px; }
@@ -624,6 +624,10 @@ select.input {
 .sticky__text { font: 500 14px/1.35 var(--font-sans); color: var(--color-ink); }
 .sticky .btn { min-height: 52px; padding: 0 32px; flex: none; }
 @media (min-width: 1024px) { .sticky { display: none; } }
+@media (max-width: 1023.98px) {
+  /* Le bouton collant reste affiché jusqu'en bas de page : le pied de page garde sa place au-dessus */
+  body[data-page="landing"] .site-footer { padding-bottom: calc(32px + 77px + env(safe-area-inset-bottom)); }
+}
 
 /* Apparition des sections au défilement (classes posées par landing.js) ----------------------- */
 @media (prefers-reduced-motion: no-preference) {

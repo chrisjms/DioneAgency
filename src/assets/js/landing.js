@@ -18,7 +18,7 @@
       ageVide: 'Indique ton âge.',
       ageNombre: 'Indique ton âge en chiffres, par exemple 24.',
       ageMineur: 'Dione Agency s\'adresse uniquement aux personnes majeures. Nous ne pouvons pas donner suite à ta candidature.',
-      situation: 'Choisis la situation qui te correspond le mieux.',
+      situation: 'Choisis la réponse qui te correspond.',
       disponibilites: 'Choisis au moins un créneau pour notre appel.',
       message: 'Ton message est un peu long : 1000 caractères maximum.',
       consentement: 'Ton accord est nécessaire pour que je puisse te recontacter.',
@@ -36,7 +36,7 @@
       ageVide: 'Enter your age.',
       ageNombre: 'Enter your age in numbers, for example 24.',
       ageMineur: 'Dione Agency is for adults only. We can\'t take your application any further.',
-      situation: 'Choose the situation that fits you best.',
+      situation: 'Choose the answer that fits you.',
       disponibilites: 'Choose at least one time slot for our call.',
       message: 'Your message is a little long: 1,000 characters maximum.',
       consentement: 'I need your consent to be able to contact you.',
@@ -54,7 +54,7 @@
       ageVide: 'Escribí tu edad.',
       ageNombre: 'Escribí tu edad en números, por ejemplo 24.',
       ageMineur: 'Dione Agency es solo para mayores de edad. No podemos avanzar con tu postulación.',
-      situation: 'Elegí la opción que mejor describe tu situación.',
+      situation: 'Elegí la respuesta que te corresponde.',
       disponibilites: 'Elegí al menos un horario para nuestra llamada.',
       message: 'Tu mensaje es un poco largo: máximo 1000 caracteres.',
       consentement: 'Necesito tu acuerdo para poder contactarte.',
@@ -271,7 +271,6 @@
         ville: el.ville.value.trim(),
         age: String(parseInt(el.age.value.trim(), 10)),
         situation: el.situation.value,
-        interets: checkedValues('interets').join(','),
         disponibilites: checkedValues('disponibilites').join(','),
         message: el.message.value.trim(),
         consentement_rgpd: 'true',
@@ -378,35 +377,30 @@
   }
 
   // Bouton collant mobile --------------------------------------------------------------
+  // Affiché en permanence, du haut au bas de la page. Il s'efface seulement quand il recouvrirait
+  // le formulaire (champs, bouton d'envoi), clavier ouvert ou bandeau cookies affiché.
   var sticky = document.getElementById('sticky-cta');
-  var heroCta = document.querySelector('.hero__stage') || document.getElementById('hero-cta');
-  var apply = document.getElementById('candidature');
-  var footer = document.querySelector('.site-footer');
-  if (sticky && heroCta && apply && 'IntersectionObserver' in window) {
-    var state = { heroPassed: false, apply: false, footer: false, keyboard: false };
+  var formCard = document.getElementById('formulaire');
+  if (sticky) {
+    var state = { form: false, keyboard: false };
     var update = function () {
       var cookieOpen = document.documentElement.classList.contains('cookie-open');
-      var show = state.heroPassed && !state.apply && !state.footer && !state.keyboard && !cookieOpen;
-      sticky.classList.toggle('is-visible', show);
+      sticky.classList.toggle('is-visible', !state.form && !state.keyboard && !cookieOpen);
     };
-    new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        state.heroPassed = !en.isIntersecting && en.boundingClientRect.top < 0;
-      });
-      update();
-    }).observe(heroCta);
-    new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.target === apply) state.apply = en.isIntersecting;
-        else state.footer = en.isIntersecting;
-      });
-      update();
-    }).observe(apply);
-    if (footer) {
-      new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) { state.footer = en.isIntersecting; });
-        update();
-      }).observe(footer);
+    if (formCard) {
+      // Le formulaire passe-t-il dans la bande du bas de l'écran, là où se place le bouton ?
+      var ticking = false;
+      var checkForm = function () {
+        ticking = false;
+        var r = formCard.getBoundingClientRect();
+        var h = window.innerHeight;
+        var covers = r.top < h && r.bottom > h - (sticky.offsetHeight || 80);
+        if (covers !== state.form) { state.form = covers; update(); }
+      };
+      var onScroll = function () { if (!ticking) { ticking = true; window.requestAnimationFrame(checkForm); } };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      checkForm();
     }
     // Clavier affiché : un champ de saisie a le focus.
     var isTyping = function (t) { return t && t.matches && t.matches('input:not([type=checkbox]):not([type=radio]), select, textarea'); };
