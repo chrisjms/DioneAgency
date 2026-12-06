@@ -154,15 +154,6 @@ const IMAGES = {
 </picture>`,
     placeholder: { label: 'Portrait de Christopher', todo: '[À COMPLÉTER : portrait christopher.avif et christopher.webp]', icon: 'personne' },
   },
-  ambiance: {
-    needs: ['candidature/candidature.webp'],
-    // Photo Unsplash (Gabrielle Henderson). Sur mobile (encart masqué), l'<img> pointe vers un GIF vide : rien n'est téléchargé.
-    html: (t) => `<picture>
-<source media="(min-width: 1024px)" type="image/webp" srcset="/images/candidature/candidature.webp">
-<img src="${PLACEHOLDER_GIF}" width="960" height="600" alt="${esc(t.alt_ambiance)}" loading="lazy" decoding="async">
-</picture>`,
-    placeholder: { label: "Photo d'ambiance · candidature", todo: '[À COMPLÉTER : photo candidature/candidature.webp]', icon: 'image' },
-  },
 };
 
 const icons = {};

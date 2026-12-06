@@ -484,14 +484,13 @@ mark.todo {
 /* Candidature ------------------------------------------------------------------------------ */
 .apply { display: grid; gap: 4px; }
 .head--tight { margin-bottom: 24px; }
-.reassure, .apply__media { display: none; }
+.reassure { display: none; }
 .reassure li { display: flex; align-items: flex-start; gap: 12px; font-size: 16px; color: var(--color-ink); }
 .reassure .icon { color: var(--color-accent); margin-top: 2px; stroke-width: 1.75; }
 @media (min-width: 1024px) {
   .apply { grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 80px; align-items: start; }
   .head--tight { margin-bottom: 28px; }
   .reassure { display: flex; flex-direction: column; gap: 14px; }
-  .apply__media { display: block; aspect-ratio: 480 / 300; max-width: 480px; margin-top: 36px; }
 }
 
 /* Formulaire ---------------------------------------------------------------------------------- */

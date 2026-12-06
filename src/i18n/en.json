@@ -14,14 +14,13 @@
   "age_sr": "Adults only, 18 and over",
   "condition_defaut": "Set out during our conversation, before any commitment, then written into the contract.",
   "alt_portrait": "{fondateur}, founder of Dione Agency",
-  "alt_ambiance": "A laptop, a phone and a notebook on a bed, with a pink throw and a cup of tea.",
 
   "infos": {
     "fondateur_parcours": "I'm a 28-year-old software engineer who loves the world of social media content creation. My role: help you organize your work, handle messages and track your results, without ever deciding for you what you post. You'll also have my personal phone number, so we can talk freely and I can advise you day to day.",
     "delai_reponse": "24 hours",
     "conditions_sortie": "You can end the contract at any time with 30 days' written notice.",
     "modalites_paiement": "Your earnings build up in your platform account, and you're the one who requests a payout to your bank account, whenever you like. For the agency's share, we agree on the schedule together, usually every two weeks: I send you an invoice, which you pay by bank transfer.",
-    "temps_minimum": "I also help you get organized: with good organization, about 1 hour a week is usually enough. It depends on your pace.",
+    "temps_minimum": "I also help you get organized: with good organization, about 2 hours a week is usually enough. It depends on your pace.",
     "duree_contrat": "One year, renewed automatically each year.",
     "hebergeur": "Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, United States",
     "conservation": "6 months"
@@ -31,7 +30,7 @@
     "delai_reponse": "24 h",
     "conditions_sortie": "Tu peux mettre fin au contrat à tout moment, avec un préavis écrit de 30 jours.",
     "modalites_paiement": "Tes revenus s'accumulent sur ton compte de la plateforme, et c'est toi qui demandes leur versement sur ton compte bancaire, quand tu le souhaites. Pour la part de l'agence, nous fixons le rythme ensemble, en général toutes les deux semaines : je t'envoie une facture, que tu règles par virement.",
-    "temps_minimum": "Je t'aide aussi à t'organiser : avec une bonne organisation, environ 1 heure par semaine suffit en général. C'est selon ton rythme.",
+    "temps_minimum": "Je t'aide aussi à t'organiser : avec une bonne organisation, environ 2 heures par semaine suffisent en général. C'est selon ton rythme.",
     "duree_contrat": "Un an, renouvelé automatiquement chaque année.",
     "hebergeur": "Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, États-Unis",
     "conservation": "6 mois"
