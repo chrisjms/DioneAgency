@@ -19,7 +19,6 @@
       ageNombre: 'Indique ton âge en chiffres, par exemple 24.',
       ageMineur: 'Dione Agency s\'adresse uniquement aux personnes majeures. Nous ne pouvons pas donner suite à ta candidature.',
       situation: 'Choisis la réponse qui te correspond.',
-      disponibilites: 'Choisis au moins un créneau pour notre appel.',
       message: 'Ton message est un peu long : 1000 caractères maximum.',
       consentement: 'Ton accord est nécessaire pour que je puisse te recontacter.',
       etape1: 'Étape 1 sur 2', etape2: 'Étape 2 sur 2', nom1: 'Tes coordonnées', nom2: 'Ton profil',
@@ -37,7 +36,6 @@
       ageNombre: 'Enter your age in numbers, for example 24.',
       ageMineur: 'Dione Agency is for adults only. We can\'t take your application any further.',
       situation: 'Choose the answer that fits you.',
-      disponibilites: 'Choose at least one time slot for our call.',
       message: 'Your message is a little long: 1,000 characters maximum.',
       consentement: 'I need your consent to be able to contact you.',
       etape1: 'Step 1 of 2', etape2: 'Step 2 of 2', nom1: 'Your contact details', nom2: 'Your profile',
@@ -55,7 +53,6 @@
       ageNombre: 'Escribí tu edad en números, por ejemplo 24.',
       ageMineur: 'Dione Agency es solo para mayores de edad. No podemos avanzar con tu postulación.',
       situation: 'Elegí la respuesta que te corresponde.',
-      disponibilites: 'Elegí al menos un horario para nuestra llamada.',
       message: 'Tu mensaje es un poco largo: máximo 1000 caracteres.',
       consentement: 'Necesito tu acuerdo para poder contactarte.',
       etape1: 'Paso 1 de 2', etape2: 'Paso 2 de 2', nom1: 'Tus datos de contacto', nom2: 'Tu perfil',
@@ -206,7 +203,7 @@
     function clearAll(names) { names.forEach(clearError); }
 
     var STEP1 = ['prenom', 'instagram', 'whatsapp', 'majeure'];
-    var STEP2 = ['pays', 'age', 'situation', 'disponibilites', 'message', 'consentement_rgpd'];
+    var STEP2 = ['pays', 'age', 'situation', 'message', 'consentement_rgpd'];
 
     function validate1() {
       var errs = [];
@@ -231,7 +228,6 @@
       else if (!/^[0-9]{1,2}$/.test(a)) errs.push(['age', MSG.ageNombre]);
       else if (parseInt(a, 10) < 18) errs.push(['age', MSG.ageMineur]);
       if (!checkedValues('situation').length) errs.push(['situation', MSG.situation]);
-      if (!checkedValues('disponibilites').length) errs.push(['disponibilites', MSG.disponibilites]);
       if (el.message.value.length > 1000) errs.push(['message', MSG.message]);
       if (!el.consentement_rgpd.checked) errs.push(['consentement_rgpd', MSG.consentement]);
       return errs;
@@ -271,7 +267,6 @@
         ville: el.ville.value.trim(),
         age: String(parseInt(el.age.value.trim(), 10)),
         situation: el.situation.value,
-        disponibilites: checkedValues('disponibilites').join(','),
         message: el.message.value.trim(),
         consentement_rgpd: 'true',
         version_consentement: form.getAttribute('data-consent-version') || '',

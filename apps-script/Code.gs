@@ -11,7 +11,7 @@
  *  Après toute modification de ce fichier : Déployer > Gérer les déploiements > Modifier > Nouvelle version.
  */
 
-var VERSION_SCRIPT = '2026-11-30.1'; // visible en ouvrant l'URL /exec dans un navigateur
+var VERSION_SCRIPT = '2026-12-06.1'; // visible en ouvrant l'URL /exec dans un navigateur
 var ONGLET = 'Candidatures';
 var COLONNES = [
   'soumis_le', 'prenom', 'langue', 'canal', 'instagram', 'whatsapp', 'majeure', 'pays', 'ville', 'age',
@@ -109,7 +109,7 @@ function valider(d) {
   if (!/^[0-9]{1,2}$/.test(d.age) || parseInt(d.age, 10) < 18) return 'age';
   if (SITUATIONS.indexOf(d.situation) < 0) return 'situation';
   if (!listeValide(d.interets, INTERETS, true)) return 'interets';
-  if (!listeValide(d.disponibilites, DISPONIBILITES, false)) return 'disponibilites';
+  if (!listeValide(d.disponibilites, DISPONIBILITES, true)) return 'disponibilites'; // question retirée du formulaire le 2026-12-06
   if (d.consentement_rgpd !== 'true') return 'consentement_rgpd';
   return null;
 }
