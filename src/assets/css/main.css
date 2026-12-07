@@ -317,7 +317,7 @@ mark.todo {
 .hero__content .eyebrow { color: var(--color-on-ink); }
 .hero__content .h1 { max-width: 820px; color: var(--color-white); text-wrap: balance; }
 .hero__content .h1 em { font-style: italic; color: #DBA5B6; color: color-mix(in srgb, var(--color-accent) 45%, var(--color-white)); }
-.hero__content .lead { max-width: 560px; font-weight: 500; color: var(--color-white); }
+.hero__content .lead { max-width: 560px; font-weight: 500; color: var(--color-white); text-wrap: balance; }
 .hero__content .eyebrow, .hero__content .h1, .hero__content .lead { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45); }
 .hero__cta { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 4px; }
 .hero__note { font: var(--text-small); font-weight: 500; color: rgba(255, 255, 255, 0.9); text-align: center; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5); }
@@ -395,7 +395,6 @@ mark.todo {
 @media (min-width: 1024px) {
   .transp { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; padding: 56px; border-radius: 28px; }
   .transp__head { margin-bottom: 0; }
-  .transp__items { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
   .transp__item { padding-block: 24px 30px; }
   .transp__item:nth-last-child(-n + 2) { padding-bottom: 0; }
 }

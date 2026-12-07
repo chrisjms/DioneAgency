@@ -4,14 +4,14 @@
  * Installation (une seule fois) :
  *  1. Crée un Google Sheet vide, puis Extensions > Apps Script. Remplace le contenu par ce fichier.
  *  2. Exécute la fonction « installer » (menu Exécuter) et accepte les autorisations.
- *     Elle crée l'onglet « Candidatures », les en-têtes et la purge automatique hebdomadaire.
+ *     Elle crée les onglets « Candidatures » et « events », les en-têtes et la purge automatique hebdomadaire.
  *  3. Déployer > Nouveau déploiement > Application Web.
  *     Exécuter en tant que : moi. Qui a accès : Tout le monde.
  *  4. Copie l'URL qui se termine par /exec dans la variable Netlify FORM_ENDPOINT.
  *  Après toute modification de ce fichier : Déployer > Gérer les déploiements > Modifier > Nouvelle version.
  */
 
-var VERSION_SCRIPT = '2026-12-06.1'; // visible en ouvrant l'URL /exec dans un navigateur
+var VERSION_SCRIPT = '2026-12-07.1'; // visible en ouvrant l'URL /exec dans un navigateur
 var ONGLET = 'Candidatures';
 var COLONNES = [
   'soumis_le', 'prenom', 'langue', 'canal', 'instagram', 'whatsapp', 'majeure', 'pays', 'ville', 'age',
@@ -21,8 +21,18 @@ var COLONNES = [
 // Colonne ajoutée à la main par Christopher : cocher « retenue » exclut la ligne de la purge.
 var COLONNE_RETENUE = 'retenue';
 
-var CONSERVATION_JOURS = 183;  // 6 mois pour les candidatures non retenues
+var CONSERVATION_JOURS = 183;  // 6 mois pour les candidatures non retenues et les événements
 var LIMITE_PAR_HEURE = 30;     // au-delà, les envois sont refusés jusqu'à l'heure suivante
+
+// Suivi anonyme du parcours (onglet « events ») : aucune donnée personnelle, une ligne par événement.
+var ONGLET_EVENEMENTS = 'events';
+var COLONNES_EVENEMENTS = ['recu_le', 'horodatage', 'evenement', 'detail', 'session', 'langue', 'utm_source', 'utm_content'];
+var EVENEMENTS = [
+  'page_loaded', 'scroll_25', 'scroll_50', 'scroll_75', 'scroll_100',
+  'cta_click', 'form_in_view', 'step1_start', 'step1_done', 'form_submit'
+];
+var DETAILS = ['', 'hero', 'barre', 'entete'];
+var LIMITE_EVENEMENTS_PAR_HEURE = 3000;
 
 // Noms en français dans la feuille, quelle que soit la langue du site (l'affichage est traduit, pas la valeur).
 var PAYS = [
@@ -53,6 +63,9 @@ function doPost(e) {
     // Piège à robots : on répond « ok » sans rien enregistrer.
     if (p.site_web) return repondre({ ok: true });
 
+    // Événement de suivi (onglet « events »), traité à part des candidatures.
+    if (p.type === 'event') return enregistrerEvenement(p);
+
     var d = nettoyer(p);
     var erreur = valider(d);
     if (erreur) return repondre({ ok: false, erreur: erreur });
@@ -60,7 +73,7 @@ function doPost(e) {
     var verrou = LockService.getScriptLock();
     verrou.waitLock(10000);
     try {
-      if (!quotaDisponible()) return repondre({ ok: false, erreur: 'limite' });
+      if (!quotaDisponible('envois', LIMITE_PAR_HEURE)) return repondre({ ok: false, erreur: 'limite' });
       var feuille = feuilleCandidatures();
       var ligne = COLONNES.map(function (k) {
         if (k === 'soumis_le') return new Date(); // heure du serveur, preuve du consentement
@@ -104,7 +117,7 @@ function valider(d) {
   } else {
     return 'canal';
   }
-  if (d.majeure !== 'true') return 'majeure';
+  if (d.majeure !== 'true') return 'majeure'; // envoyé par le site quand l'âge saisi est de 18 ans ou plus
   if (PAYS.indexOf(d.pays) < 0) return 'pays';
   if (!/^[0-9]{1,2}$/.test(d.age) || parseInt(d.age, 10) < 18) return 'age';
   if (SITUATIONS.indexOf(d.situation) < 0) return 'situation';
@@ -127,11 +140,11 @@ function neutraliser(v) {
   return v === '' ? '' : "'" + v;
 }
 
-function quotaDisponible() {
+function quotaDisponible(prefixe, limite) {
   var cache = CacheService.getScriptCache();
-  var cle = 'envois-' + Utilities.formatDate(new Date(), 'Etc/UTC', 'yyyyMMddHH');
+  var cle = prefixe + '-' + Utilities.formatDate(new Date(), 'Etc/UTC', 'yyyyMMddHH');
   var n = parseInt(cache.get(cle) || '0', 10);
-  if (n >= LIMITE_PAR_HEURE) return false;
+  if (n >= limite) return false;
   cache.put(cle, String(n + 1), 3600);
   return true;
 }
@@ -166,6 +179,64 @@ function nettoyerCasesVides() {
     }
   }
   console.log('Cases vides retirées.');
+}
+
+// Événements de suivi : valeurs contrôlées une à une, tout le reste est ignoré.
+function enregistrerEvenement(p) {
+  var court = function (k, max) { return p[k] == null ? '' : String(p[k]).trim().slice(0, max); };
+  var e = {
+    horodatage: court('horodatage', 30),
+    evenement: court('evenement', 30),
+    detail: court('detail', 10),
+    session: court('session', 40),
+    langue: court('langue', 2),
+    utm_source: court('utm_source', 100),
+    utm_content: court('utm_content', 100)
+  };
+  if (EVENEMENTS.indexOf(e.evenement) < 0) return repondre({ ok: false, erreur: 'evenement' });
+  if (!/^[a-f0-9]{32}$/.test(e.session)) return repondre({ ok: false, erreur: 'session' });
+  if (DETAILS.indexOf(e.detail) < 0) e.detail = '';
+  if (LANGUES.indexOf(e.langue) < 0) e.langue = '';
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z$/.test(e.horodatage)) e.horodatage = '';
+
+  var verrou = LockService.getScriptLock();
+  verrou.waitLock(10000);
+  try {
+    if (!quotaDisponible('evenements', LIMITE_EVENEMENTS_PAR_HEURE)) return repondre({ ok: false, erreur: 'limite' });
+    var ligne = COLONNES_EVENEMENTS.map(function (k) {
+      if (k === 'recu_le') return new Date(); // heure du serveur, à l'heure de Paris
+      return neutraliser(e[k]);
+    });
+    feuilleEvenements().appendRow(ligne);
+  } finally {
+    verrou.releaseLock();
+  }
+  return repondre({ ok: true });
+}
+
+function feuilleEvenements() {
+  var classeur = SpreadsheetApp.getActiveSpreadsheet();
+  var feuille = classeur.getSheetByName(ONGLET_EVENEMENTS);
+  if (!feuille) {
+    feuille = classeur.insertSheet(ONGLET_EVENEMENTS);
+    feuille.appendRow(COLONNES_EVENEMENTS);
+    feuille.setFrozenRows(1);
+    feuille.getRange('A:A').setNumberFormat('dd/mm/yyyy hh:mm:ss');
+    feuille.getRange(1, 1, 1, COLONNES_EVENEMENTS.length).setFontWeight('bold');
+  }
+  return feuille;
+}
+
+/** Supprime les événements de plus de 6 mois (lignes ajoutées dans l'ordre : on retire le début). */
+function purgerEvenements() {
+  var feuille = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ONGLET_EVENEMENTS);
+  if (!feuille || feuille.getLastRow() < 2) return;
+  var dates = feuille.getRange(2, 1, feuille.getLastRow() - 1, 1).getValues();
+  var limite = Date.now() - CONSERVATION_JOURS * 24 * 60 * 60 * 1000;
+  var n = 0;
+  while (n < dates.length && dates[n][0] instanceof Date && dates[n][0].getTime() < limite) n++;
+  if (n > 0) feuille.deleteRows(2, n);
+  console.log(n + ' événement(s) supprimé(s).');
 }
 
 function repondre(obj) {
@@ -215,12 +286,14 @@ function purgerAnciennes() {
     }
   }
   console.log(supprimees + ' candidature(s) supprimée(s).');
+  purgerEvenements();
 }
 
 /** À exécuter une fois à la main. */
 function installer() {
   SpreadsheetApp.getActiveSpreadsheet().setSpreadsheetTimeZone('Europe/Paris'); // horodatage à l'heure française
   feuilleCandidatures();
+  feuilleEvenements();
   ScriptApp.getProjectTriggers().forEach(function (t) {
     if (t.getHandlerFunction() === 'purgerAnciennes') ScriptApp.deleteTrigger(t);
   });

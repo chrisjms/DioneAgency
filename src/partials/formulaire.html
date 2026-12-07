@@ -18,24 +18,20 @@
 <fieldset class="group">
 <legend class="label">Où préfères-tu que je te réponde ?</legend>
 <div class="choices choices--2">
-<label class="choice"><input type="radio" name="canal" value="instagram" checked>Instagram</label>
-<label class="choice"><input type="radio" name="canal" value="whatsapp">WhatsApp</label>
+<label class="choice"><input type="radio" name="canal" value="whatsapp" checked>WhatsApp</label>
+<label class="choice"><input type="radio" name="canal" value="instagram">Instagram</label>
 </div>
 </fieldset>
 
-<div class="field" data-field="instagram" id="champ-instagram">
-<label class="label" for="f-instagram">Ton @ Instagram</label>
-<input class="input" id="f-instagram" name="instagram" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="31" placeholder="@tonpseudo">
-</div>
-
-<div class="field" data-field="whatsapp" id="champ-whatsapp" hidden>
+<div class="field" data-field="whatsapp" id="champ-whatsapp">
 <label class="label" for="f-whatsapp">Ton numéro WhatsApp</label>
 <input class="input" id="f-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="06 12 34 56 78" aria-describedby="aide-whatsapp">
 <p class="help" id="aide-whatsapp">Numéro français (06…, 07…) ou, hors de France, avec l'indicatif du pays (+32…).</p>
 </div>
 
-<div class="field" data-field="majeure">
-<label class="choice confirm"><input type="checkbox" name="majeure" value="true" required><span>Je confirme avoir 18 ans ou plus</span></label>
+<div class="field" data-field="instagram" id="champ-instagram" hidden>
+<label class="label" for="f-instagram">Ton @ Instagram</label>
+<input class="input" id="f-instagram" name="instagram" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="31" placeholder="@tonpseudo">
 </div>
 
 <button type="submit" class="btn btn--primary btn--block" data-next>Continuer{{icon:fleche-droite}}</button>

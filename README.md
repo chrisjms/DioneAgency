@@ -48,6 +48,10 @@ Script prêt dans `apps-script/Code.gs`, instructions en tête du fichier. Il re
 
 Le Google Sheet ne doit être partagé avec personne, et le compte Google doit avoir la validation en deux étapes.
 
+## Suivi anonyme du parcours
+
+`landing.js` envoie au même script, une fois par session d'onglet, les événements `page_loaded`, `scroll_25/50/75/100`, `cta_click` (détail : `hero`, `barre` ou `entete`), `form_in_view`, `step1_start`, `step1_done` et `form_submit`. Chaque ligne de l'onglet `events` contient : heure de réception, horodatage du navigateur, événement, détail, identifiant de session aléatoire (sessionStorage, pas de cookie), langue, `utm_source`, `utm_content`. Aucun contenu de champ, aucune IP ; l'identifiant n'est pas envoyé avec la candidature. Purge après 6 mois avec les candidatures. En local (sans `FORM_ENDPOINT`), les événements s'affichent seulement dans la console du navigateur.
+
 ## Pixel Meta
 
 - Facultatif : sans `META_PIXEL_ID`, ni le pixel, ni le bandeau cookies, ni les liens « Gérer mes cookies » ne sont publiés, et la politique de confidentialité indique que le site n'utilise ni cookie ni mesure publicitaire.

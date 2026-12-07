@@ -13,7 +13,6 @@
       instagramFormat: 'Ton identifiant Instagram ne semble pas complet. Exemple : @tonpseudo',
       whatsappVide: 'Indique ton numéro WhatsApp pour que je puisse te répondre.',
       whatsappFormat: 'Vérifie ton numéro. Exemple : 06 12 34 56 78, ou +32 470 12 34 56 hors de France.',
-      majeure: 'Coche cette case pour confirmer que tu as 18 ans ou plus. Les candidatures sont réservées aux personnes majeures.',
       pays: 'Choisis ton pays dans la liste.',
       ageVide: 'Indique ton âge.',
       ageNombre: 'Indique ton âge en chiffres, par exemple 24.',
@@ -30,7 +29,6 @@
       instagramFormat: 'Your Instagram username looks incomplete. Example: @yourusername',
       whatsappVide: 'Enter your WhatsApp number so I can reply to you.',
       whatsappFormat: 'Check your number and include your country code. Example: +44 7911 123456.',
-      majeure: 'Tick this box to confirm you are 18 or older. Applications are open to adults only.',
       pays: 'Choose your country from the list.',
       ageVide: 'Enter your age.',
       ageNombre: 'Enter your age in numbers, for example 24.',
@@ -47,7 +45,6 @@
       instagramFormat: 'Tu usuario de Instagram parece incompleto. Ejemplo: @tuusuario',
       whatsappVide: 'Escribí tu número de WhatsApp para que pueda responderte.',
       whatsappFormat: 'Revisá tu número e incluí el código de país. Ejemplo: +54 9 11 1234 5678.',
-      majeure: 'Marcá esta casilla para confirmar que tenés 18 años o más. Las postulaciones son solo para mayores de edad.',
       pays: 'Elegí tu país de la lista.',
       ageVide: 'Escribí tu edad.',
       ageNombre: 'Escribí tu edad en números, por ejemplo 24.',
@@ -81,6 +78,93 @@
   })();
   function readUtm() {
     try { return JSON.parse(ssGet('dione_utm') || '{}') || {}; } catch (e) { return {}; }
+  }
+
+  // Suivi anonyme du parcours ----------------------------------------------------------
+  // Mesure où les visiteurs décrochent. Chaque événement part au plus une fois par session (onglet),
+  // vers le même script Google que le formulaire, qui l'écrit dans l'onglet « events ».
+  // Envoyé : nom, horodatage, identifiant de session aléatoire (sessionStorage, pas de cookie),
+  // utm_source, utm_content, langue. Jamais le contenu des champs ; le script ne voit pas l'IP.
+  var EVENT_ENDPOINT = (function () {
+    var f = document.getElementById('candidature-form');
+    return f ? f.getAttribute('data-endpoint') || '' : null; // null : page sans formulaire, aucun suivi
+  })();
+  var eventsSent = {};
+  try { eventsSent = JSON.parse(ssGet('dione_ev') || '{}') || {}; } catch (e) { eventsSent = {}; }
+  function sessionId() {
+    var id = ssGet('dione_sid');
+    if (id && /^[a-f0-9]{32}$/.test(id)) return id;
+    var b = new Uint8Array(16);
+    if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(b);
+    else for (var i = 0; i < 16; i++) b[i] = Math.floor(Math.random() * 256);
+    id = Array.prototype.map.call(b, function (x) { return (x < 16 ? '0' : '') + x.toString(16); }).join('');
+    ssSet('dione_sid', id);
+    return id;
+  }
+  function track(name, detail) {
+    // Tout est protégé : une erreur ou un échec d'envoi ne remonte jamais au formulaire ni à l'écran.
+    try {
+      if (EVENT_ENDPOINT === null || eventsSent[name]) return;
+      eventsSent[name] = 1;
+      ssSet('dione_ev', JSON.stringify(eventsSent));
+      var utm = readUtm();
+      var data = {
+        type: 'event',
+        evenement: name,
+        detail: detail || '',
+        horodatage: new Date().toISOString(),
+        session: sessionId(),
+        langue: LANG,
+        utm_source: utm.utm_source || '',
+        utm_content: utm.utm_content || ''
+      };
+      if (!EVENT_ENDPOINT) {
+        if (window.console) console.info('[Dione] Mode démonstration, événement non envoyé :', data);
+        return;
+      }
+      // Envoi « à l'aveugle » (no-cors), jamais attendu : la réponse n'est pas lue.
+      // keepalive : l'envoi aboutit même si la page change juste après (form_submit, clic vers le formulaire).
+      fetch(EVENT_ENDPOINT, { method: 'POST', body: new URLSearchParams(data), mode: 'no-cors', credentials: 'omit', keepalive: true })
+        .catch(function () { /* mesure seulement : un échec ne gêne jamais la visite */ });
+    } catch (e) { /* idem */ }
+  }
+
+
+  if (EVENT_ENDPOINT !== null) {
+    track('page_loaded');
+
+    // Défilement : 25, 50, 75 et 100 % de la page vus.
+    var scrollTick = false;
+    var checkScroll = function () {
+      scrollTick = false;
+      var doc = document.documentElement;
+      var max = doc.scrollHeight;
+      if (!max) return;
+      var vu = (window.scrollY + window.innerHeight) / max;
+      [25, 50, 75, 100].forEach(function (pct) {
+        if (vu >= (pct === 100 ? 0.98 : pct / 100)) track('scroll_' + pct);
+      });
+    };
+    window.addEventListener('scroll', function () {
+      if (!scrollTick) { scrollTick = true; window.requestAnimationFrame(checkScroll); }
+    }, { passive: true });
+    window.addEventListener('load', checkScroll);
+
+    // Clic sur un bouton « Postuler » : hero, barre fixe mobile ou en-tête (ordinateur).
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('#hero-cta, #sticky-cta a, .header-cta');
+      if (!a) return;
+      track('cta_click', a.id === 'hero-cta' ? 'hero' : a.classList.contains('header-cta') ? 'entete' : 'barre');
+    });
+
+    // Le formulaire apparaît à l'écran (au moins un quart visible).
+    var carte = document.getElementById('formulaire');
+    if (carte && 'IntersectionObserver' in window) {
+      var vuForm = new IntersectionObserver(function (entries) {
+        if (entries.some(function (en) { return en.isIntersecting; })) { track('form_in_view'); vuForm.disconnect(); }
+      }, { threshold: 0.25 });
+      vuForm.observe(carte);
+    }
   }
 
   // Validation -----------------------------------------------------------------------
@@ -202,7 +286,7 @@
     }
     function clearAll(names) { names.forEach(clearError); }
 
-    var STEP1 = ['prenom', 'instagram', 'whatsapp', 'majeure'];
+    var STEP1 = ['prenom', 'instagram', 'whatsapp'];
     var STEP2 = ['pays', 'age', 'situation', 'message', 'consentement_rgpd'];
 
     function validate1() {
@@ -217,7 +301,6 @@
         if (!h) errs.push(['instagram', MSG.instagramVide]);
         else if (!/^@?[A-Za-z0-9._]{1,30}$/.test(h)) errs.push(['instagram', MSG.instagramFormat]);
       }
-      if (!el.majeure.checked) errs.push(['majeure', MSG.majeure]);
       return errs;
     }
     function validate2() {
@@ -262,7 +345,7 @@
         canal: c,
         instagram: c === 'instagram' ? el.instagram.value.trim().replace(/^@/, '') : '',
         whatsapp: c === 'whatsapp' ? normalizeWhatsapp(el.whatsapp.value).value : '',
-        majeure: 'true',
+        majeure: 'true', // plus de case à cocher : la majorité découle de l'âge (18 ans minimum, vérifié ci-dessus et par le script)
         pays: el.pays.value,
         ville: el.ville.value.trim(),
         age: String(parseInt(el.age.value.trim(), 10)),
@@ -303,6 +386,8 @@
       clearAll(STEP1);
       var errs = validate1();
       if (errs.length) { showErrors(errs); return; }
+      track('step1_start'); // déjà parti dans presque tous les cas ; garantit l'ordre du parcours
+      track('step1_done');
       goTo(2);
     }
 
@@ -318,6 +403,7 @@
       if (el.site_web.value) { window.location.assign(merciUrl); return; }
 
       var data = payload();
+      track('form_submit');
       setBusy(true);
       post(data).then(function (ok) {
         if (!ok) {
@@ -352,6 +438,11 @@
     }
     form.addEventListener('input', onEdit);
     form.addEventListener('change', onEdit);
+
+    // Premier champ touché à l'étape 1 (toucher, focus, saisie ou choix du canal).
+    ['pointerdown', 'focusin', 'input', 'change'].forEach(function (type) {
+      fs1.addEventListener(type, function () { track('step1_start'); });
+    });
 
     syncChoices();
     syncCanal();
