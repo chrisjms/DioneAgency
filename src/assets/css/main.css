@@ -322,6 +322,13 @@ mark.todo {
 .hero__cta { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 4px; }
 .hero__note { font: var(--text-small); font-weight: 500; color: rgba(255, 255, 255, 0.9); text-align: center; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5); }
 .hero__note span { white-space: nowrap; } /* sur petit écran, retour à la ligne seulement entre deux engagements */
+/* Mobile : texte court, mentions sur une ligne, pas de bouton (la barre fixe suffit), photos un peu plus sombres */
+@media (max-width: 1023.98px) {
+  .hero__desk, #hero-cta { display: none; }
+  .hero__note--mob { white-space: nowrap; font-size: clamp(11.5px, 3.4vw, 14px); letter-spacing: 0.01em; }
+  .hero__stage::after { background: rgba(43, 27, 33, 0.68); }
+}
+@media (min-width: 1024px) { .hero__note--mob { display: none; } }
 
 /* Perforations de pellicule sous le hero */
 .perfs {
